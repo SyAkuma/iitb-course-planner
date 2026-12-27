@@ -170,6 +170,9 @@
 
     const best = new Map(), EPS = 1e-9; // set of non-HASMED codes -> plan
     let floor = -Infinity;
+    // With cfg.budget (ms) the search stops when time is up and returns the best plans so far, marked `late`.
+    const end = cfg.budget ? Date.now() + cfg.budget : Infinity;
+    let late = false, tick = 0;
     // Highest total `need` more items could add: every pick, then the best of each group.
     function bound(list, j, need) {
       let t = 0; const used = new Set();
@@ -193,6 +196,7 @@
 
     // list holds only courses that still fit with `chosen`.
     function pick(list, need, chosen, total, credits, goals, extra, extraCr, leaf) {
+      if (late || (end < Infinity && ++tick % 8 === 0 && Date.now() > end)) { late = true; return; }
       if (!need) { if (!list.some(x => x.pin)) leaf(chosen, total, credits); return; }
       let a = 0, s = 0;
       if (goals) {
@@ -205,6 +209,7 @@
       for (let j = 0; j < list.length; j++) {
         const most = Math.min(bound(list, j, need), a + s ? goalBound(list, j, need, a, s) : Infinity);
         if (most === -Infinity || total + most + extra <= floor + EPS) return;
+        if (late) return;
         const x = list[j];
         if (credits + x.c.credits + extraCr <= cfg.maxCredits) for (const o of x.opts) {
           const rest = [];
@@ -231,7 +236,8 @@
       });
     });
     const plans = [...best.values()].sort((a, b) => b.total - a.total);
-    return { plans, error: plans.length ? "" : "No timetable meets every rule. Free up a slot, set a slot back to the planner's choice, lower a tag minimum, or raise the credit limit." };
+    if (late && !plans.length) return { plans, late, error: "This combination took too long to work out. Try fewer courses, or free up a slot." };
+    return { plans, late, error: plans.length ? "" : "No timetable meets every rule. Free up a slot, set a slot back to the planner's choice, lower a tag minimum, or raise the credit limit." };
   }
 
   // Solve, making way for the user's own picks: raise the counts to fit them, then try fewer courses,
@@ -239,13 +245,15 @@
   function solveAround(courses, cfg) {
     const pins = courses.filter(c => cfg.pin.has(c.code)), ph = pins.filter(c => c.kind === "H").length;
     const hasmed = Math.max(cfg.hasmed, ph), least = Math.max(1, pins.length - ph + hasmed), count = Math.max(cfg.count, least);
-    let first = null;
+    const stop = Date.now() + (cfg.budget || 0);
+    let first = null, slow = false; // slow: a bigger plan ran out of time, so it may still exist
     for (const goals of cfg.needA + cfg.needS ? [true, false] : [true]) {
       for (let n = count; n >= least; n--) {
-        const c = { ...cfg, hasmed, count: n, ...(goals ? {} : { needA: 0, needS: 0 }) }, r = solve(courses, c);
+        const c = { ...cfg, hasmed, count: n, ...(goals ? {} : { needA: 0, needS: 0 }), ...(cfg.budget ? { budget: Math.max(150, (stop - Date.now()) / 2) } : {}) }, r = solve(courses, c);
         first = first || r;
+        slow = slow || (r.late && !r.plans.length);
         if (r.plans.length) {
-          const note = [n < count ? `Only ${n} course${n > 1 ? "s" : ""} fit${n > 1 ? "" : "s"}, not ${count}.` : "", goals ? "" : "Your picks and limits leave no room for the Advanced and STEM minimums, so those are off here."].filter(Boolean).join(" ");
+          const note = [n < count && slow ? `Finding ${count} courses took too long, so this has ${n}.` : n < count ? `Only ${n} course${n > 1 ? "s" : ""} fit${n > 1 ? "" : "s"}, not ${count}.` : "", goals ? "" : "Your picks and limits leave no room for the Advanced and STEM minimums, so those are off here.", r.late ? "This was a hard one, so the planner stopped early. These timetables work, but there may be slightly better ones." : ""].filter(Boolean).join(" ");
           return { ...r, note, cfg: c };
         }
       }

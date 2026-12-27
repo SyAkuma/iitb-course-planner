@@ -61,10 +61,10 @@ nav{display:flex;align-items:center;gap:22px;margin-bottom:18px;font:600 16px va
 <label class="row">Other credits, such as a minor or project<input type="number" id="other" min="0" max="60"></label>
 <label class="row">Drop down to later (0 if not)<input type="number" id="keep" min="0" max="80"></label><p class="small" id="room"></p></fieldset>
 <fieldset class="after"><legend>Courses to add</legend>
-<label class="row">Total<input type="number" id="count" min="1" max="10"></label>
+<label class="row">Total<input type="number" id="count" min="1" max="8"></label>
 <label class="row"><span class="kind kH">HASMED</span><input type="number" id="hasmed" min="0" max="4"></label>
-<label class="row"><span><span class="kind kA">Advanced</span>at least</span><input type="number" id="needA" min="0" max="10"></label>
-<label class="row"><span><span class="kind kS">Interdisciplinary STEM</span>at least</span><input type="number" id="needS" min="0" max="10"></label></fieldset>
+<label class="row"><span><span class="kind kA">Advanced</span>at least</span><input type="number" id="needA" min="0" max="8"></label>
+<label class="row"><span><span class="kind kS">Interdisciplinary STEM</span>at least</span><input type="number" id="needS" min="0" max="8"></label></fieldset>
 <fieldset class="after"><legend>What matters more</legend>
 <label class="slider">My interests<input type="range" min="0" max="100" step="5" id="wi"><span class="num" id="wiv"></span></label>
 <label class="slider">Easy grading<input type="range" min="0" max="100" step="5" id="wg"><span class="num" id="wgv"></span></label></fieldset>
@@ -96,11 +96,11 @@ const own=()=>new Set(DEPTS[S.dept]?.slice(1).length?DEPTS[S.dept].slice(1):[S.d
 const DEF={v:1,ready:false,dept:"",programme:"bt",have:{},topics:[],words:"",total:36,other:0,keep:0,count:6,hasmed:1,needA:0,needS:0,wi:60,wg:40,busy:[],minOwn:400,minLevel:300,prereq:"warn",done:"",pick:{},back:{},exclude:[],fit:{}};
 let S=structuredClone(DEF),cur=0,result={plans:[]},sort=["u",-1],UNDO=null;
 try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");if(o.v===DEF.v)Object.assign(S,o)}catch{}
-if(!DEPTS[S.dept]){S.dept="";S.ready=false}for(const k of["have","pick"])for(const c in S[k])if(!BY.has(c))delete S[k][c]; // a course may vanish when the data is refreshed
+if(!DEPTS[S.dept]){S.dept="";S.ready=false}for(const k of["count","needA","needS"])S[k]=Math.min(8,S[k]);for(const k of["have","pick"])for(const c in S[k])if(!BY.has(c))delete S[k][c]; // a course may vanish when the data is refreshed
 const optKey=o=>o.sec+"|"+o.slot,haveOpt=c=>{const o=BY.get(c).opts;return o.find(x=>optKey(x)===S.have[c])||o[0]};
 const haveCr=()=>Object.keys(S.have).reduce((s,c)=>s+BY.get(c).credits,0),room=()=>Math.max(0,S.total-haveCr()-S.other);
 const codes=s=>(s.toUpperCase().match(/\b[A-Z]{2,4}\s?\d{3,4}\b/g)||[]).map(x=>x.replace(/\s/g,""));
-function cfg(){return{own:own(),programme:S.programme,taken:new Set(Object.keys(S.have)),fixed:Object.keys(S.have).map(haveOpt).filter(o=>o&&o.meet.length),busy:S.busy,w:{i:interested()?S.wi:0,g:S.wg},count:S.count,hasmed:S.hasmed,needA:S.needA,needS:S.needS,maxCredits:room(),minOwn:S.minOwn,minLevel:S.minLevel,prereq:S.prereq,k:10,
+function cfg(){return{own:own(),programme:S.programme,taken:new Set(Object.keys(S.have)),fixed:Object.keys(S.have).map(haveOpt).filter(o=>o&&o.meet.length),busy:S.busy,w:{i:interested()?S.wi:0,g:S.wg},count:S.count,hasmed:S.hasmed,needA:S.needA,needS:S.needS,maxCredits:room(),minOwn:S.minOwn,minLevel:S.minLevel,prereq:S.prereq,k:10,budget:2000,
  done:new Set(codes(S.done)),pin:new Set(Object.keys(S.pick)),only:S.pick,exclude:new Set(S.exclude)}}
 const words2=()=>S.words.split(",").map(x=>x.trim()).filter(x=>x.length>1),interested=()=>S.topics.length||words2().length||Object.keys(S.fit).length;
 function applyInterest(){const w=words2();for(const c of COURSES){const r=E.interest(c,S.topics,w);c.i=S.fit[c.code]??r.score;c.hits=r.hits}}
@@ -204,7 +204,7 @@ function say(t,undo){UNDO=undo||null;$("msg").hidden=!t;$("msg").innerHTML=t?`<s
 const flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
 function addBack(s,c){count("added-backup","Added a backup");const k=backIn(c);if(k&&k!==s)S.back[k]=S.back[k].filter(x=>x!==c);const a=S.back[s]??=[];if(!a.includes(c))a.push(c);return a.indexOf(c)+1}
 // Most courses are 6 credits, so a new credit budget resets the number of courses.
-const fit=()=>{S.count=Math.min(10,Math.max(1,S.hasmed,Math.floor(room()/6)))};
+const fit=()=>{S.count=Math.min(8,Math.max(1,S.hasmed,Math.floor(room()/6)))};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,old=structuredClone(S);
  if(d.undo){S=UNDO;say("");go()}else if(d.hide)say("");
  else if(d.topic){S.topics=flip(S.topics,d.topic);go()}else if(d.busy){S.busy=flip(S.busy,d.busy);go()}
@@ -222,7 +222,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  else if(d.tab){cur=+d.tab;drawPlan();drawBoard();drawTable()}else if(d.sort){sort=[d.sort,sort[0]===d.sort?-sort[1]:(d.sort==="code"||d.sort==="slot"?1:-1)];drawTable()}
  else if(b.id==="start"){count("made-timetable","Made a timetable");S.ready=true;fit();go();scrollTo(0,0)}else if(b.id==="reset"){count("start-over","Pressed Start over");S=structuredClone(DEF);say("Everything cleared.",old);go();scrollTo(0,0)}});
 for(const k of W2){$(k).oninput=()=>{$(k+"v").textContent=$(k).value};$(k).onchange=()=>{S[k]=+$(k).value;go()}}
-for(const k of NUM)$(k).onchange=()=>{const i=$(k);S[k]=Math.min(+i.max,Math.max(+i.min,i.value===""?DEF[k]:Math.round(+i.value)));i.value=S[k];if(k==="total"||k==="other")fit();S.count=Math.min(10,Math.max(S.count,S.hasmed+S.needA+S.needS,1));go()};
+for(const k of NUM)$(k).onchange=()=>{const i=$(k);S[k]=Math.min(+i.max,Math.max(+i.min,i.value===""?DEF[k]:Math.round(+i.value)));i.value=S[k];if(k==="total"||k==="other")fit();S.count=Math.min(8,Math.max(S.count,S.hasmed+S.needA+S.needS,1));go()};
 for(const k of SELS)$(k).onchange=()=>{S[k]=$(k).value;go()};for(const k of["minOwn","minLevel"])$(k).onchange=()=>{S[k]=+$(k).value;go()};
 for(const k of["done","words"])$(k).onchange=()=>{S[k]=$(k).value;go()};$("find").oninput=drawTable;$("show").onchange=$("slotf").onchange=$("kindf").onchange=drawTable;
 $("addhave").onchange=()=>{const i=$("addhave"),L=codes(i.value),bad=L.filter(c=>!BY.has(c));if(!i.value.trim())return;$("haveerr").textContent=!L.length?"Type a course code, such as MA 106.":bad.length?`${bad.map(show).join(", ")} isn't running this semester.`:"";
