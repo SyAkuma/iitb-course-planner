@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Course planner, Spring 2026-27</title>
-<style>
-:root{color-scheme:light dark;--page:#dfe7f3;--card:#fff;--soft:#edf2f9;--line:#c6d2e4;--ink:#15233f;--mut:#51617f;--acc:#2445c4;--on:#fff;--bad:#b0261c;--disp:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;
+/*THEME*/<style>
+:root{color-scheme:light;--page:#dfe7f3;--card:#fff;--soft:#edf2f9;--line:#c6d2e4;--ink:#15233f;--mut:#51617f;--acc:#2445c4;--on:#fff;--bad:#b0261c;--disp:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;
 --k0:#2849cc;--k1:#b5460e;--k2:#08705f;--k3:#a3246a;--k4:#76580a;--k5:#5a3caf;--k6:#26647f}
-@media(prefers-color-scheme:dark){:root{--page:#101a2e;--card:#18253f;--soft:#21304e;--line:#364868;--ink:#e8eefa;--mut:#a3b2ce;--acc:#9db3ff;--on:#101a2e;--bad:#ff9d90;--k0:#4664e0;--k1:#bd5219;--k2:#137d6b;--k3:#b5357c;--k4:#866714;--k5:#7355c9;--k6:#33748f}}
+:root[data-theme=dark]{color-scheme:dark;--page:#101a2e;--card:#18253f;--soft:#21304e;--line:#364868;--ink:#e8eefa;--mut:#a3b2ce;--acc:#9db3ff;--on:#101a2e;--bad:#ff9d90;--k0:#4664e0;--k1:#bd5219;--k2:#137d6b;--k3:#b5357c;--k4:#866714;--k5:#7355c9;--k6:#33748f}
 *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
 header{padding:28px 28px 6px;max-width:1440px;margin:auto}h1{font:600 38px/1.05 var(--disp);font-stretch:85%;margin:0 0 6px;letter-spacing:-.01em}h2{font:600 22px/1.2 var(--disp);margin:0}h3{font:600 19px/1.25 var(--disp);margin:0}
 p{margin:4px 0}.mut{color:var(--mut)}.small{font-size:13.5px}.num{font-variant-numeric:tabular-nums}.warn{color:var(--bad)}
@@ -26,26 +26,26 @@ input[type=number],input[type=search],textarea,select{font:inherit;color:inherit
 .ev{position:absolute;left:0;right:0;border-radius:4px;padding:5px 9px;overflow:hidden;color:#fff;line-height:1.2;font-size:12.5px}.ev b{display:block;font:600 19px/1.1 var(--disp)}.ev.busy{background:repeating-linear-gradient(45deg,var(--soft) 0 6px,var(--line) 6px 8px);color:var(--mut)}.ev.busy span{background:var(--soft);padding:0 5px;border-radius:3px}
 .ev small{display:block;font-size:12.5px}.ev.short small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{display:flex;height:34px;margin:18px 0 6px;gap:2px}.bar span{color:#fff;font:600 14px/34px var(--disp);padding-left:8px;overflow:hidden;white-space:nowrap;min-width:0}.bar .core{background:var(--ink);color:var(--card)}.bar .free{background:var(--soft);color:var(--mut)}
-.good{color:var(--k2)}.amber{color:var(--k4)}@media(prefers-color-scheme:dark){.good{color:#6fd3bf}.amber{color:#e3c26a}}.pre{font-size:13px;padding:1px 7px;margin:1px 0}.pre[aria-pressed=true]::before{content:"✓ "}.checks{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.chk{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:8px 0}.chk p{margin:2px 0}#quick{margin-top:6px}
+.good{color:var(--k2)}.amber{color:var(--k4)}[data-theme=dark] .good{color:#6fd3bf}[data-theme=dark] .amber{color:#e3c26a}.pre{font-size:13px;padding:1px 7px;margin:1px 0}.pre[aria-pressed=true]::before{content:"✓ "}.checks{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.chk{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:8px 0}.chk p{margin:2px 0}#quick{margin-top:6px}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:12px 0 44px}.slot{display:grid;grid-template-columns:46px minmax(0,1fr);background:var(--card);border-radius:5px;overflow:hidden}.slot>b{font:600 22px/1 var(--disp);display:grid;place-items:center;background:var(--k,var(--soft));color:var(--kt,var(--mut))}.slot>div{padding:8px 12px 10px;min-width:0}.slot select{width:100%;margin-top:3px;text-overflow:ellipsis}.bk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 8px;align-items:center;margin-top:8px;font-size:13px}.bk select{margin:0;padding:3px 6px}.lost{margin-top:8px;font-size:13px;padding:2px 9px}.slot.mine select[data-slot]{border:2px solid var(--acc);font-weight:600}.bar .later{text-decoration:line-through;box-shadow:inset 0 -6px 0 rgba(0,0,0,.45)}.drop{color:var(--bad);font-weight:600;font-size:13.5px}
 .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:16px;margin:16px 0 44px}.c{background:var(--card);border-top:7px solid var(--k);padding:14px 18px 16px;border-radius:3px 3px 10px 10px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.tag{font-weight:600;font-size:13.5px;margin-right:12px}.acts{display:flex;gap:5px;flex-shrink:0}.acts button{font-size:13px;padding:2px 9px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}.tools input{flex:1;min-width:200px}.scroll{overflow:auto;max-height:640px;background:var(--card);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:var(--ink);color:var(--card);z-index:1}th button{border:0;padding:0;font:600 14px var(--disp);background:none;white-space:nowrap}td input[type=number]{width:54px}tr.off td{color:var(--mut)}
 details summary{cursor:pointer;color:var(--acc)}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:12px}header{padding:20px 12px 4px}h1{font-size:30px}.results{order:-1}.hero{padding:14px 10px}.week{grid-template-columns:24px repeat(5,minmax(0,1fr));gap:0 3px}.ev{padding:4px 3px}.ev b{font-size:13px;font-stretch:75%}.ev small{display:none}.cs{grid-template-columns:minmax(0,1fr)}}
-:root{--k7:#4d5a70}
+:root{--k7:#4d5a70;--k8:#8f2f2f;--k9:#3f6212}:root[data-theme=dark]{--k8:#ad4444;--k9:#557a22}
 .kind{display:inline-block;font:600 12.5px/1.5 var(--disp);border-radius:3px;padding:0 7px;border:1.5px solid;white-space:nowrap;margin-right:6px}.kA{color:var(--k3)}.kS{color:var(--k0)}.kH{color:var(--k2)}.kN{color:var(--mut)}
-@media(prefers-color-scheme:dark){.kA{color:#f2a0cf}.kS{color:#a9bcff}.kH{color:#6fd3bf}}
+[data-theme=dark] .kA{color:#f2a0cf}[data-theme=dark] .kS{color:#a9bcff}[data-theme=dark] .kH{color:#6fd3bf}
 aside select,aside input[list]{width:100%}input[list]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:4px 8px}.board{align-items:start}aside .row select{width:auto}.topics button{font-size:13px;padding:2px 8px}.have{border-left:4px solid var(--ink);padding:2px 0 2px 10px;margin:8px 0;font-size:14px}.have .row{margin:0;align-items:flex-start}.have select{margin-top:4px;font-size:13px}
 #start{display:none;font:600 18px var(--disp);padding:11px 20px;background:var(--acc);color:var(--on);border-color:var(--acc)}#start:disabled{opacity:.45;cursor:not-allowed}
 main.new{grid-template-columns:minmax(0,1fr);max-width:1000px}main.new .results,main.new .after{display:none}main.new aside{background:var(--card);border-radius:10px;padding:26px 28px;columns:2 340px;column-gap:44px}main.new aside>*{break-inside:avoid}main.new #start{display:block;width:100%;margin:0}
 #msg{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--card);border-radius:5px;padding:8px 14px;margin:8px auto 0;max-width:1384px;display:flex;justify-content:space-between;gap:12px;align-items:center}#msg[hidden]{display:none}#msg button{color:var(--ink)}
 .bks{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px}.bks li{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line)}.bks li>span:last-child{display:flex;gap:3px;flex-shrink:0}.bks button{padding:0 7px;font-size:13px}.slot .add{font-size:13px;padding:3px 6px;margin-top:6px}.sug{font-size:13px;margin-top:6px}.sug button{font-size:13px;padding:1px 8px;margin:2px 3px 0 0;text-align:left}
-footer{max-width:1440px;margin:auto;padding:0 28px 40px}.cardsfoot{font-size:13.5px;margin-top:28px}td .acts{flex-direction:column}button:disabled{opacity:.5;cursor:not-allowed}
+footer{max-width:1440px;margin:auto;padding:0 28px 40px}.bar.many span{font-size:12px;padding-left:3px}.cardsfoot{font-size:13.5px;margin-top:28px}td .acts{flex-direction:column}button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:860px){main.new aside{padding:18px 14px}.board{grid-template-columns:minmax(0,1fr)}.board .slot{min-width:0}}
-nav{display:flex;gap:22px;margin-bottom:18px;font:600 16px var(--disp)}nav a{color:var(--acc)}
+nav{display:flex;align-items:center;gap:22px;margin-bottom:18px;font:600 16px var(--disp)}nav a{color:var(--acc)}#theme{margin-left:auto;font-size:14px;white-space:nowrap}@media(max-width:400px){nav{gap:12px!important;font-size:14.5px!important}}
 </style></head><body>
-<header><nav><b aria-current="page">Timetable planner</b><a href="stats.html">Course stats</a></nav><h1>Your spring timetable, 2026-27</h1><p class="mut">Clash-free timetables for the slots and credits you have left. Everything you enter stays in this browser.</p></header>
+<header><nav><b aria-current="page">Timetable planner</b><a href="stats.html">Course stats</a><button id="theme" type="button">Dark mode</button></nav><h1>Your spring timetable, 2026-27</h1><p class="mut">Clash-free timetables for the slots and credits you have left. Everything you enter stays in this browser.</p></header>
 <div id="msg" role="status" hidden></div>
 <main id="main"><aside>
 <fieldset><legend>About you</legend>
@@ -61,10 +61,10 @@ nav{display:flex;gap:22px;margin-bottom:18px;font:600 16px var(--disp)}nav a{col
 <label class="row">Other credits, such as a minor or project<input type="number" id="other" min="0" max="60"></label>
 <label class="row">Drop down to later (0 if not)<input type="number" id="keep" min="0" max="80"></label><p class="small" id="room"></p></fieldset>
 <fieldset class="after"><legend>Courses to add</legend>
-<label class="row">Total<input type="number" id="count" min="1" max="8"></label>
+<label class="row">Total<input type="number" id="count" min="1" max="10"></label>
 <label class="row"><span class="kind kH">HASMED</span><input type="number" id="hasmed" min="0" max="4"></label>
-<label class="row"><span><span class="kind kA">Advanced</span>at least</span><input type="number" id="needA" min="0" max="8"></label>
-<label class="row"><span><span class="kind kS">Interdisciplinary STEM</span>at least</span><input type="number" id="needS" min="0" max="8"></label></fieldset>
+<label class="row"><span><span class="kind kA">Advanced</span>at least</span><input type="number" id="needA" min="0" max="10"></label>
+<label class="row"><span><span class="kind kS">Interdisciplinary STEM</span>at least</span><input type="number" id="needS" min="0" max="10"></label></fieldset>
 <fieldset class="after"><legend>What matters more</legend>
 <label class="slider">My interests<input type="range" min="0" max="100" step="5" id="wi"><span class="num" id="wiv"></span></label>
 <label class="slider">Easy grading<input type="range" min="0" max="100" step="5" id="wg"><span class="num" id="wgv"></span></label></fieldset>
@@ -143,7 +143,7 @@ function more(c){return`<p class="small"><a href="stats.html#${c.code}" style="c
 const match=c=>c.hits.length?`<p class="small">Matches ${esc(c.hits.join(", "))}.</p>`:"";
 let HUE=new Map();
 // One colour per course, kept the same across plans unless two courses in a plan would share it.
-function hues(items){const used=new Set(),out=new Map();for(const x of items){let h=HUE.get(x.c.code);if(h===undefined||used.has(h)){h=[0,1,2,3,4,5,6,7].find(i=>!used.has(i));if(!HUE.has(x.c.code))HUE.set(x.c.code,h)}used.add(h);out.set(x.c.code,`var(--k${h})`)}return out}
+function hues(items){const used=new Set(),out=new Map();for(const x of items){let h=HUE.get(x.c.code);if(h===undefined||used.has(h)){h=[0,1,2,3,4,5,6,7,8,9].find(i=>!used.has(i));if(!HUE.has(x.c.code))HUE.set(x.c.code,h)}used.add(h);out.set(x.c.code,`var(--k${h})`)}return out}
 const A=480,B=1080,Y=t=>(t-A)/(B-A)*100;
 function mini(p){const h=hues(p.items);return`<span class="mini">${p.items.flatMap(x=>x.opt.meet.map(m=>`<i style="left:${m[0]*20+1}%;top:${Y(m[1])}%;height:${Y(m[2])-Y(m[1])}%;background:${h.get(x.c.code)}"></i>`)).join("")}</span>`}
 function week(items,hue){let h="<div></div>"+DN.slice(0,5).map(d=>`<div class="dn">${d}</div>`).join("")+'<div class="hours">';for(let t=A;t<=B;t+=60)h+=`<span style="top:${Y(t)}%">${(t/60+11)%12+1}</span>`;h+="</div>";
@@ -151,7 +151,7 @@ function week(items,hue){let h="<div></div>"+DN.slice(0,5).map(d=>`<div class="d
  for(const s of S.busy)E.SLOTS[s].forEach(m=>ev(m,`<span>Slot ${s} free</span>`,"busy"));for(const c in S.have)haveOpt(c)?.meet.forEach(m=>ev(m,`<b>${show(c)}</b><small>${esc(BY.get(c).name)}</small>`,"","var(--ink);color:var(--card)"));
  for(const x of items)x.opt.meet.forEach(m=>ev(m,`<b>${show(x.c.code)}</b><small>${esc(x.c.name)}</small>`,"",hue.get(x.c.code)));h+="</div>"}
  return`<div class="week">${h}</div>`}
-function bar(p,hue,keep){const w=n=>`flex:${n} 1 0`,hc=haveCr(),used=hc+S.other+p.credits;return`<div class="bar" role="img" aria-label="${used} of ${S.total} credits used">${hc?`<span class="core" style="${w(hc)}">Taking ${hc}</span>`:""}${S.other?`<span class="core" style="${w(S.other)}">Other ${S.other}</span>`:""}${p.items.map(x=>`<span class="${keep.has(x.c.code)?"":"later"}" style="${w(x.c.credits)};background:${hue.get(x.c.code)}">${show(x.c.code)}</span>`).join("")}${used<S.total?`<span class="free" style="${w(S.total-used)}">${S.total-used} left</span>`:""}</div><p class="small mut">${used} of ${S.total} credits.</p>`}
+function bar(p,hue,keep){const w=n=>`flex:${n} 1 0`,hc=haveCr(),used=hc+S.other+p.credits;return`<div class="bar${p.items.length>7?" many":""}" role="img" aria-label="${used} of ${S.total} credits used">${hc?`<span class="core" style="${w(hc)}">Taking ${hc}</span>`:""}${S.other?`<span class="core" style="${w(S.other)}">Other ${S.other}</span>`:""}${p.items.map(x=>`<span class="${keep.has(x.c.code)?"":"later"}" style="${w(x.c.credits)};background:${hue.get(x.c.code)}">${show(x.c.code)}</span>`).join("")}${used<S.total?`<span class="free" style="${w(S.total-used)}">${S.total-used} left</span>`:""}</div><p class="small mut">${used} of ${S.total} credits.</p>`}
 function dropLine(p,keep){if(!S.keep)return"";const out=p.items.filter(x=>!keep.has(x.c.code)),left=haveCr()+S.other+p.credits-out.reduce((s,x)=>s+x.c.credits,0);if(!keep.size)return`<p class="warn">No part of this timetable${S.hasmed?" with a HASMED course":""} fits within ${S.keep} credits.</p>`;return out.length?`<p><b>To get down to ${S.keep}, drop ${out.map(x=>show(x.c.code)).join(" and ")} first.</b> That leaves ${left} credits.</p>`:`<p>Nothing to drop: this is ${left} credits.</p>`}
 function drawPlan(){const P=result.plans;$("tabs").innerHTML=P.map((p,i)=>`<button data-tab="${i}" aria-pressed="${i===cur}" aria-label="Timetable ${i+1}, score ${f1(p.score)}">${f1(p.score)}${mini(p)}</button>`).join("");
  if(!P.length){$("plan").innerHTML=`<div class="hero"><p class="warn">${esc(result.error)}</p></div>`;$("cards").innerHTML="";return}
@@ -204,7 +204,7 @@ function say(t,undo){UNDO=undo||null;$("msg").hidden=!t;$("msg").innerHTML=t?`<s
 const flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
 function addBack(s,c){count("added-backup","Added a backup");const k=backIn(c);if(k&&k!==s)S.back[k]=S.back[k].filter(x=>x!==c);const a=S.back[s]??=[];if(!a.includes(c))a.push(c);return a.indexOf(c)+1}
 // Most courses are 6 credits, so a new credit budget resets the number of courses.
-const fit=()=>{S.count=Math.min(8,Math.max(1,S.hasmed,Math.floor(room()/6)))};
+const fit=()=>{S.count=Math.min(10,Math.max(1,S.hasmed,Math.floor(room()/6)))};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,old=structuredClone(S);
  if(d.undo){S=UNDO;say("");go()}else if(d.hide)say("");
  else if(d.topic){S.topics=flip(S.topics,d.topic);go()}else if(d.busy){S.busy=flip(S.busy,d.busy);go()}
@@ -222,7 +222,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  else if(d.tab){cur=+d.tab;drawPlan();drawBoard();drawTable()}else if(d.sort){sort=[d.sort,sort[0]===d.sort?-sort[1]:(d.sort==="code"||d.sort==="slot"?1:-1)];drawTable()}
  else if(b.id==="start"){count("made-timetable","Made a timetable");S.ready=true;fit();go();scrollTo(0,0)}else if(b.id==="reset"){count("start-over","Pressed Start over");S=structuredClone(DEF);say("Everything cleared.",old);go();scrollTo(0,0)}});
 for(const k of W2){$(k).oninput=()=>{$(k+"v").textContent=$(k).value};$(k).onchange=()=>{S[k]=+$(k).value;go()}}
-for(const k of NUM)$(k).onchange=()=>{const i=$(k);S[k]=Math.min(+i.max,Math.max(+i.min,i.value===""?DEF[k]:Math.round(+i.value)));i.value=S[k];if(k==="total"||k==="other")fit();S.count=Math.max(S.count,S.hasmed+S.needA+S.needS,1);go()};
+for(const k of NUM)$(k).onchange=()=>{const i=$(k);S[k]=Math.min(+i.max,Math.max(+i.min,i.value===""?DEF[k]:Math.round(+i.value)));i.value=S[k];if(k==="total"||k==="other")fit();S.count=Math.min(10,Math.max(S.count,S.hasmed+S.needA+S.needS,1));go()};
 for(const k of SELS)$(k).onchange=()=>{S[k]=$(k).value;go()};for(const k of["minOwn","minLevel"])$(k).onchange=()=>{S[k]=+$(k).value;go()};
 for(const k of["done","words"])$(k).onchange=()=>{S[k]=$(k).value;go()};$("find").oninput=drawTable;$("show").onchange=$("slotf").onchange=$("kindf").onchange=drawTable;
 $("addhave").onchange=()=>{const i=$("addhave"),L=codes(i.value),bad=L.filter(c=>!BY.has(c));if(!i.value.trim())return;$("haveerr").textContent=!L.length?"Type a course code, such as MA 106.":bad.length?`${bad.map(show).join(", ")} isn't running this semester.`:"";

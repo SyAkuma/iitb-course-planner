@@ -184,12 +184,13 @@ if __name__ == "__main__":
     (HERE / "data" / "courses.json").write_text(blob, encoding="utf-8")
     page = (HERE / "src" / "page.html").read_text(encoding="utf-8")
     counter = (HERE / "src" / "count.js").read_text(encoding="utf-8")
-    page = page.replace("/*COUNT*/", counter).replace("/*ENGINE*/", (HERE / "src" / "engine.js").read_text(encoding="utf-8")).replace("/*DATE*/", datetime.date.fromtimestamp((HERE / "data" / "courses.csv").stat().st_mtime).strftime("%d %b %Y")).replace("/*DATA*/", blob).replace("/*NAMES*/", json.dumps(names, ensure_ascii=False).replace("<", "\\u003c"))
+    theme = (HERE / "src" / "theme.html").read_text(encoding="utf-8")
+    page = page.replace("/*THEME*/", theme).replace("/*COUNT*/", counter).replace("/*ENGINE*/", (HERE / "src" / "engine.js").read_text(encoding="utf-8")).replace("/*DATE*/", datetime.date.fromtimestamp((HERE / "data" / "courses.csv").stat().st_mtime).strftime("%d %b %Y")).replace("/*DATA*/", blob).replace("/*NAMES*/", json.dumps(names, ensure_ascii=False).replace("<", "\\u003c"))
     (HERE / "index.html").write_text(page, encoding="utf-8")
     planner = (HERE / "src" / "page.html").read_text(encoding="utf-8")
     stats_page = (HERE / "src" / "stats.html").read_text(encoding="utf-8")
     stats_data = build_stats(data)
-    for mark, text in {"/*COUNT*/": counter, "/*PAGECSS*/": re.search(r"<style>(.*?)</style>", planner, re.S)[1], "/*DEPTS*/": re.search(r"const DEPTS=(\{.*?\});", planner)[1],
+    for mark, text in {"/*THEME*/": theme, "/*COUNT*/": counter, "/*PAGECSS*/": re.search(r"<style>(.*?)</style>", planner, re.S)[1], "/*DEPTS*/": re.search(r"const DEPTS=(\{.*?\});", planner)[1],
                        "/*ENGINE*/": (HERE / "src" / "engine.js").read_text(encoding="utf-8"), "/*DATE*/": datetime.date.fromtimestamp((HERE / "data" / "courses.csv").stat().st_mtime).strftime("%d %b %Y"),
                        "/*STATS*/": json.dumps(stats_data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}.items():
         stats_page = stats_page.replace(mark, text)

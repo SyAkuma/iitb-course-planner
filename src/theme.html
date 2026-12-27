@@ -1,0 +1,8 @@
+<script>
+// Light or dark: the student's choice if they made one, otherwise whatever their device uses. Shared by both pages.
+(function(){const K="course-planner-theme",sys=matchMedia("(prefers-color-scheme: dark)"),root=document.documentElement;
+ const saved=()=>{try{const v=localStorage.getItem(K);return v==="dark"||v==="light"?v:""}catch{return""}};
+ const set=t=>{root.dataset.theme=t;const b=document.getElementById("theme");if(b)b.textContent=t==="dark"?"Light mode":"Dark mode"};
+ const auto=()=>set(saved()||(sys.matches?"dark":"light"));auto();sys.addEventListener?.("change",auto);addEventListener("storage",auto);
+ document.addEventListener("DOMContentLoaded",()=>{auto();document.getElementById("theme").onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";set(t);try{localStorage.setItem(K,t)}catch{}}})})();
+</script>

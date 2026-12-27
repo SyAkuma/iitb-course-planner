@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Course stats, IIT Bombay</title>
-<style>/*PAGECSS*/
+/*THEME*/<style>/*PAGECSS*/
 main{display:grid}.chips button{font-size:13.5px;padding:3px 9px}aside select{width:100%}aside>*{margin-bottom:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two label{font-size:13.5px}
 .map{background:var(--card);border-radius:10px;padding:18px 20px 20px;margin:12px 0 28px}.map .col{height:430px}.sl{position:absolute;padding:3px 7px;text-align:left;line-height:1.15;border-radius:4px;overflow:hidden;font-size:12.5px;border:1px solid var(--line);background:color-mix(in srgb,var(--acc) var(--p),var(--card));color:var(--ink)}.sl b{font:600 18px/1.1 var(--disp);display:block}.sl[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
 .active{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.active button{font-size:13px;padding:2px 9px}
@@ -13,7 +13,7 @@ main{display:grid}.chips button{font-size:13.5px;padding:3px 9px}aside select{wi
 #tip{position:fixed;z-index:9;background:var(--ink);color:var(--card);padding:6px 10px;border-radius:5px;font-size:13px;pointer-events:none;max-width:260px}#tip[hidden]{display:none}#more{margin:14px 0}.d h2:focus{outline:none}#ft{display:none}[hidden]{display:none!important}a{color:var(--acc)}
 @media(max-width:860px){.sl{padding:2px 3px;font-size:0}.sl b{font-size:13px}.r{grid-template-columns:minmax(0,1fr) 74px;gap:10px;padding:11px 12px}.r .sp{display:none}.d{padding:16px 12px}.map{padding:12px 8px}.map .col{height:360px}.results{order:0}main{gap:16px}#ft{display:block;font:600 16px var(--disp);padding:9px}#filters:not(.open){display:none}}
 </style></head><body>
-<header><nav><a href="index.html">Timetable planner</a><b aria-current="page">Course stats</b></nav><h1>How courses were graded</h1><p class="mut">Past grades for every course since autumn 2022, and which slot each one meets in this spring.</p></header>
+<header><nav><a href="index.html">Timetable planner</a><b aria-current="page">Course stats</b><button id="theme" type="button">Dark mode</button></nav><h1>How courses were graded</h1><p class="mut">Past grades for every course since autumn 2022, and which slot each one meets in this spring.</p></header>
 <main><button id="ft" aria-expanded="false" aria-controls="filters">Show filters</button><aside id="filters">
 <div><label class="lab" for="q">Search</label><input type="search" id="q" style="width:100%" placeholder="Code, name or professor"></div>
 <fieldset><legend>Which courses</legend><select id="run" aria-label="Which semesters"><option value="1">Running this spring</option><option value="">All, including past courses</option></select>
