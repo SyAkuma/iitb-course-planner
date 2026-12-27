@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course stats, IIT Bombay</title>
+<style>/*PAGECSS*/
+main{display:grid}.chips button{font-size:13.5px;padding:3px 9px}aside select{width:100%}aside>*{margin-bottom:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two label{font-size:13.5px}
+.map{background:var(--card);border-radius:10px;padding:18px 20px 20px;margin:12px 0 28px}.map .col{height:430px}.sl{position:absolute;padding:3px 7px;text-align:left;line-height:1.15;border-radius:4px;overflow:hidden;font-size:12.5px;border:1px solid var(--line);background:color-mix(in srgb,var(--acc) var(--p),var(--card));color:var(--ink)}.sl b{font:600 18px/1.1 var(--disp);display:block}.sl[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.active button{font-size:13px;padding:2px 9px}
+.list{background:var(--card);border-radius:10px;overflow:hidden}.r{display:grid;grid-template-columns:minmax(0,1fr) 92px 170px;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;align-items:center}.r:hover{background:var(--soft)}.r b{font-family:var(--disp);font-size:17px}.sp{display:flex;align-items:flex-end;gap:2px;height:34px;border-bottom:1px solid var(--line)}.sp i{flex:1;background:var(--acc);border-radius:2px 2px 0 0;min-height:0}.avg{font:600 22px/1.1 var(--disp)}
+.d{background:var(--card);border-radius:10px;padding:24px 26px 28px}.d h2{font-size:28px;margin:10px 0 8px}.d h3{margin:30px 0 4px}.figs{display:flex;flex-wrap:wrap;gap:10px 40px;margin:16px 0 0}.figs b{display:block;font:600 26px/1.1 var(--disp)}
+.gr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;height:220px;margin-top:12px;max-width:760px}.gr>div{display:grid;grid-template-rows:1fr auto;min-height:0;text-align:center;font-size:13.5px}.gr .bx{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--mut);min-height:0}.gr i{background:var(--acc);border-radius:4px 4px 0 0;width:70%;margin:2px auto 0;flex-shrink:0}
+#trend{max-width:760px}#trend text{fill:var(--mut);font:13px var(--disp)}#trend .v{fill:var(--ink);font-weight:600}#trend circle{fill:var(--acc);stroke:var(--card);stroke-width:2}
+.pt td .b{height:12px;background:var(--acc);border-radius:0 4px 4px 0}.pt{max-width:860px}.d .scroll{border:1px solid var(--line);max-height:420px}
+#tip{position:fixed;z-index:9;background:var(--ink);color:var(--card);padding:6px 10px;border-radius:5px;font-size:13px;pointer-events:none;max-width:260px}#tip[hidden]{display:none}#more{margin:14px 0}.d h2:focus{outline:none}#ft{display:none}[hidden]{display:none!important}a{color:var(--acc)}
+@media(max-width:860px){.sl{padding:2px 3px;font-size:0}.sl b{font-size:13px}.r{grid-template-columns:minmax(0,1fr) 74px;gap:10px;padding:11px 12px}.r .sp{display:none}.d{padding:16px 12px}.map{padding:12px 8px}.map .col{height:360px}.results{order:0}main{gap:16px}#ft{display:block;font:600 16px var(--disp);padding:9px}#filters:not(.open){display:none}}
+</style></head><body>
+<header><nav><a href="index.html">Timetable planner</a><b aria-current="page">Course stats</b></nav><h1>How courses were graded</h1><p class="mut">Past grades for every course since autumn 2022, and which slot each one meets in this spring.</p></header>
+<main><button id="ft" aria-expanded="false" aria-controls="filters">Show filters</button><aside id="filters">
+<div><label class="lab" for="q">Search</label><input type="search" id="q" style="width:100%" placeholder="Code, name or professor"></div>
+<fieldset><legend>Which courses</legend><select id="run" aria-label="Which semesters"><option value="1">Running this spring</option><option value="">All, including past courses</option></select>
+<label class="check"><input type="checkbox" id="proj">Include projects, seminars and theses</label></fieldset>
+<fieldset><legend>Tag</legend><div class="chips" id="tag"></div></fieldset>
+<fieldset><legend>Department</legend><select id="dept" aria-label="Offered by"></select><label class="small" for="me" style="display:block;margin-top:8px">Hide Advanced courses I can't take. I'm in</label><select id="me"></select></fieldset>
+<fieldset><legend>Level</legend><div class="chips" id="lev"></div></fieldset>
+<fieldset><legend>Slot</legend><div class="chips" id="slot"></div></fieldset>
+<fieldset><legend>Class times</legend><p class="small mut">No classes on</p><div class="chips" id="off"></div><div class="two" style="margin-top:8px"><label>Not before<select id="from"></select></label><label>Not after<select id="to"></select></label></div>
+<label class="small" for="half" style="display:block;margin-top:8px">Length</label><select id="half"><option value="">Any</option><option value="FullSemester">Full semester</option><option value="FirstHalf">First half only</option><option value="SecondHalf">Second half only</option></select></fieldset>
+<fieldset><legend>Grading</legend><label class="small" for="src">Use grades from</label><select id="src"><option value="all">All profs who taught it</option><option value="own">This spring's prof only</option></select>
+<div class="two" style="margin-top:8px"><label>Average at least<select id="min"></select></label><label>AB or better<select id="top"></select></label><label>Students graded<select id="size"></select></label><label>Failed, at most<select id="fail"></select></label></div></fieldset>
+<fieldset><legend>Credits, seats and prerequisites</legend><div class="two"><label>Credits<select id="cr"></select></label><label>Seats at least<select id="seats"></select></label></div>
+<label class="small" for="pre" style="display:block;margin-top:8px">Prerequisites</label><select id="pre"><option value="">Any</option><option value="none">None listed</option><option value="nocons">No consent needed</option></select></fieldset>
+<button id="clear">Clear all filters</button></aside>
+<div class="results"><div id="browse"><section><h2>Pick a slot</h2><p class="small mut">The stronger the colour, the more courses match your other filters. Choose one or more slots to see them below.</p><div class="map"><div class="week" id="map"></div></div></section>
+<section><div class="top"><h2 id="n" aria-live="polite"></h2><label class="small">Sort by <select id="sort"><option value="avg">Highest average</option><option value="low">Lowest average</option><option value="top">Most AB or better</option><option value="n">Most students graded</option><option value="slot">Slot</option><option value="code">Course code</option></select></label></div><p class="small mut" id="small">When sorting by grades, classes with fewer than 20 students graded come last.</p><div class="active" id="active"></div><div class="list" id="list"></div><button id="more">Show more</button></section></div>
+<div id="detail" hidden></div>
+<p class="mut cardsfoot">Unofficial. Data from nirraaav.github.io/asc, prerequisites from ASC's prerequisite file, saved on /*DATE*/. Averages here count letter grades only (AP and AA 10, AB 9, BB 8, BC 7, CC 6, CD 5, DD 4, FF and FR 0), so they can differ from ASC's.</p></div></main><div id="tip" hidden></div>
+<script>/*ENGINE*/</script><script id="data" type="application/json">/*STATS*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),D=JSON.parse($("data").textContent),G=["AP","AA","AB","BB","BC","CC","CD","DD","FF","FR"],PT=[10,10,9,8,7,6,5,4,0,0];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),show=c=>c.replace(/^([A-Z]+)/,"$1 "),f2=x=>x.toFixed(2),pc=x=>Math.round(x*100)+"%";
+const DEPTS=/*DEPTS*/,DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],hhmm=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
+const KN={A:["kA","Advanced"],S:["kS","Interdisciplinary STEM"],H:["kH","HASMED"],"?":["kN","No tag on ASC"]},kind=c=>`<span class="kind ${KN[c.kind][0]}">${KN[c.kind][1]}</span>`;
+const SLOTS=Engine.SLOTS,rank=s=>+s||(s==="X"?50:99),SL=Object.keys(SLOTS).sort((a,b)=>rank(a)-rank(b)||(a<b?-1:1));
+function sum(runs){const g=G.map(()=>0);for(const r of runs)r[2].forEach((v,i)=>g[i]+=v);const n=g.reduce((a,b)=>a+b,0);return n?{g,n,avg:g.reduce((s,v,i)=>s+v*PT[i],0)/n,top:(g[0]+g[1]+g[2])/n,low:(g[6]+g[7]+g[8]+g[9])/n,fail:(g[8]+g[9])/n}:null}
+const profOf=i=>D.profs[i],lower=D.profs.map(p=>p.toLowerCase());
+const C=D.courses.map(c=>{const now=new Set((c.profs||[]).map(p=>p.toLowerCase()));c.runs=c.runs||[];c.ownRuns=c.runs.filter(r=>r[1].some(i=>now.has(lower[i])));c.all=sum(c.runs);c.own=sum(c.ownRuns);c.text=(c.name+" "+(c.profs||[]).join(" ")+" "+[...new Set(c.runs.flatMap(r=>r[1]))].map(profOf).join(" ")).toLowerCase();c.lev=Math.min(8,Math.floor(c.num/100));return c}),BY=new Map(C.map(c=>[c.code,c]));
+const DEF={q:"",run:"1",proj:false,tag:[],dept:"",me:"",lev:[],slot:[],off:[],from:"",to:"",half:"",src:"all",min:"",top:"",size:"",fail:"",cr:"",seats:"",pre:""};
+let F=structuredClone(DEF),lim=60;
+const st=c=>F.src==="own"?c.own:c.all,mine=()=>DEPTS[F.me]?.slice(1).length?DEPTS[F.me].slice(1):[F.me];
+const optOk=(o,slot)=>(!slot||o.slots.includes(slot))&&(!F.half||o.half===F.half)&&o.meet.every(m=>!F.off.includes(m[0])&&(!F.from||m[1]>=+F.from)&&(!F.to||m[2]<=+F.to));
+const timed=()=>F.off.length||F.from||F.to||F.half;
+// Everything except the slot filter, so the map can count each slot under the other filters.
+function passes(c){const t=F.q.trim().toLowerCase(),s=st(c);
+ if(t&&!c.code.toLowerCase().includes(t.replace(/\s/g,""))&&!c.text.includes(t))return false;
+ if(F.run&&!c.now||!F.proj&&!c.taught||F.tag.length&&!F.tag.includes(c.kind)||F.lev.length&&!F.lev.includes(c.lev))return false;
+ if(F.dept&&!(DEPTS[F.dept]?.slice(1).length?DEPTS[F.dept].slice(1):[F.dept]).includes(c.dept)||F.me&&c.kind==="A"&&!mine().includes(c.dept))return false;
+ if((F.min||F.top||F.size||F.fail)&&!s||F.min&&s.avg<+F.min||F.top&&s.top<+F.top||F.size&&s.n<+F.size||F.fail&&s.fail>+F.fail)return false;
+ if(F.cr&&(!c.credits||(F.cr==="8"?c.credits<8:F.cr==="s"?c.credits>3:c.credits!==+F.cr))||F.seats&&!(c.limit>=+F.seats))return false;
+ if(F.pre&&(!c.now||c.rules.some(r=>r.type==="prereq"&&(F.pre==="none"||r.consent==="always"))))return false;
+ return !timed()||(c.opts||[]).some(o=>(o.meet.length||!(F.off.length||F.from||F.to))&&optOk(o))}
+const inSlot=(c,s)=>(c.opts||[]).some(o=>o.meet.length&&optOk(o,s));
+const A=480,B=1080,Y=t=>(t-A)/(B-A)*100;
+function drawMap(base){const n=Object.fromEntries(SL.map(s=>[s,base.filter(c=>inSlot(c,s)).length])),max=Math.max(1,...Object.values(n)),seen=new Set();
+ let h="<div></div>"+DN.slice(0,5).map(d=>`<div class="dn">${d}</div>`).join("")+'<div class="hours">';for(let t=A;t<=B;t+=60)h+=`<span style="top:${Y(t)}%">${(t/60+11)%12+1}</span>`;h+="</div>";
+ for(let d=0;d<5;d++){h+='<div class="col">';for(const s of SL)for(const m of SLOTS[s])if(m[0]===d){const lab=s[0]==="L",split=SL.some(x=>x!==s&&(x[0]==="L")!==lab&&SLOTS[x].some(y=>y[0]===d&&y[1]<m[2]&&m[1]<y[2]));
+  h+=`<button class="sl" data-slot="${s}" aria-pressed="${F.slot.includes(s)}" ${seen.has(s)?'tabindex="-1"':""} aria-label="Slot ${s}, ${n[s]} courses" style="--p:${Math.round(n[s]/max*34)}%;top:${Y(m[1])}%;height:${Y(m[2])-Y(m[1])}%;${split?lab?"left:64%;right:0":"left:0;right:37%":"left:0;right:0"}"><b>${s}</b>${n[s]} course${n[s]===1?"":"s"}</button>`;seen.add(s)}h+="</div>"}
+ $("map").innerHTML=h}
+const slotText=c=>[...new Set((c.opts||[]).map(o=>o.slot).filter(Boolean))].join(", ");
+function row(c){const s=st(c);return`<a class="r" href="#${c.code}"><div><b>${show(c.code)}</b> ${esc(c.name)}<div class="small mut">${kind(c)}${c.now?`${slotText(c)?"Slot "+esc(slotText(c)):"No class time listed"}, ${c.credits} credits. ${esc(c.profs.join(", "))}`:"Not running this spring"}</div></div>
+ <div>${s?`<span class="avg">${f2(s.avg)}</span><div class="small ${s.n<20?"warn":"mut"}">${s.n} student${s.n===1?"":"s"}</div>`:'<span class="small mut">No grades</span>'}</div>${s?`<div class="sp" role="img" aria-label="${pc(s.top)} got AB or better" data-tip="${pc(s.top)} got AB or better, ${pc(s.fail)} failed">${s.g.map(v=>`<i style="height:${v/Math.max(...s.g)*100}%"></i>`).join("")}</div>`:"<span></span>"}</a>`}
+const LAB={q:v=>`"${v}"`,run:null,dept:v=>DEPTS[v]?.[0]||v,me:v=>`Can take from ${DEPTS[v][0]}`,from:v=>`Not before ${hhmm(+v)}`,to:v=>`Not after ${hhmm(+v)}`,half:v=>({FullSemester:"Full semester",FirstHalf:"First half",SecondHalf:"Second half"})[v],min:v=>`Average ${v}+`,top:v=>`${pc(+v)}+ got AB or better`,size:v=>`${v}+ students graded`,fail:v=>+v?`At most ${pc(+v)} failed`:"Nobody failed",cr:v=>v==="s"?"3 credits or fewer":v==="8"?"8+ credits":`${v} credits`,seats:v=>`${v}+ seats`,pre:v=>v==="none"?"No prerequisites":"No consent needed",tag:v=>KN[v][1],lev:v=>v?`${v}00 level`:"Below 100",slot:v=>`Slot ${v}`,off:v=>`No ${DN[v]} classes`};
+const CHIPS={tag:Object.keys(KN).map(k=>[k,KN[k][1]]),lev:[1,2,3,4,5,6,7,8].map(k=>[k,k*100+(k===8?"+":"")]),slot:SL.map(s=>[s,s]),off:[0,1,2,3,4].map(d=>[d,DN[d]])};
+const SEL=["run","dept","me","from","to","half","src","min","top","size","fail","cr","seats","pre"];
+function draw(){const base=C.filter(passes),R=F.slot.length?base.filter(c=>F.slot.some(s=>inSlot(c,s))):base,k=$("sort").value;
+ for(const id in CHIPS)$(id).innerHTML=CHIPS[id].map(([v,l])=>`<button data-f="${id}" data-v="${v}" aria-pressed="${F[id].includes(v)}">${l}</button>`).join("");for(const id of SEL)$(id).value=F[id];$("proj").checked=F.proj;if(document.activeElement!==$("q"))$("q").value=F.q;
+ const v=c=>{const s=st(c);return k==="code"?0:k==="slot"?Math.min(99,...(c.opts||[]).flatMap(o=>o.slots).map(rank)):!s?1e9:k==="n"?-s.n:(s.n<20?1e3:0)+(k==="low"?s.avg:k==="top"?-s.top:-s.avg)};
+ R.sort((a,b)=>v(a)-v(b)||(a.code<b.code?-1:1));drawMap(base);$("small").hidden=!["avg","low","top"].includes(k);$("n").textContent=`${R.length} course${R.length===1?"":"s"}`;
+ const act=[];for(const id in LAB)if(LAB[id])for(const x of Array.isArray(F[id])?F[id]:F[id]?[F[id]]:[])act.push(`<button data-off="${id}" data-v="${esc(x)}" aria-label="Remove filter ${esc(LAB[id](x))}">${esc(LAB[id](x))} ×</button>`);
+ $("active").innerHTML=act.join("")+(act.length>1?'<button data-clear="1">Clear all</button>':"");
+ $("list").innerHTML=R.slice(0,lim).map(row).join("")||'<p style="padding:16px 18px">Nothing matches all these filters. Remove one above.</p>';$("more").hidden=R.length<=lim;$("more").textContent=`Show ${Math.min(60,R.length-lim)} more`}
+let P="";// prof chosen on the detail page
+const words=(n,top=true)=>!n?"":typeof n==="string"?show(n):`${top?"":"("}${n.slice(1).map(x=>words(x,false)).join(` ${n[0]} `)}${top?"":")"}`;
+const FOR={all:"",self:" (students of that department)",others:" (students of other departments)"};
+const rule=r=>r.type==="equivalent"?`Equivalent to ${words(r.need)}${FOR[r.dept]}`:`${r.need?"Needs "+words(r.need):"No course needed"}${r.consent==="always"?", plus the prof's consent":r.consent==="if-missing"?", or the prof's consent":""}${FOR[r.dept]}${r.note?". Note: "+esc(r.note):""}`;
+function detail(c){const runs=P===""?c.runs:c.runs.filter(r=>r[1].includes(+P)),s=sum(runs),ids=[...new Set(c.runs.flatMap(r=>r[1]))].map(i=>({i,s:sum(c.runs.filter(r=>r[1].includes(i)))})).filter(x=>x.s).sort((a,b)=>b.s.n-a.s.n),now=new Set((c.profs||[]).map(p=>p.toLowerCase()));
+ document.title=`${show(c.code)} grades, IIT Bombay`;const max=s?Math.max(...s.g):1;
+ $("detail").innerHTML=`<a href="#" id="back">Back to all courses</a><article class="d" style="margin-top:12px"><h2 tabindex="-1">${show(c.code)} ${esc(c.name)}</h2><p>${kind(c)}${c.now?`${slotText(c)?"Slot "+esc(slotText(c)):"No class time listed"}, ${c.credits} credits${c.limit?`, ${c.limit} seats`:""}. ${esc(c.profs.join(", "))}`:'<span class="mut">Not running this spring</span>'}</p>
+ ${c.now?`<p class="small mut">${esc((c.opts||[]).slice(0,4).map(o=>(o.sec?"Section "+o.sec+": ":"")+[...o.meet].sort((a,b)=>a[0]-b[0]).map(m=>`${DN[m[0]]} ${hhmm(m[1])}-${hhmm(m[2])}`).join(", ")).filter(Boolean).join("; "))}</p>${[...new Set(c.rules.map(rule))].map(r=>`<p class="small">${r}.</p>`).join("")||'<p class="small mut">No prerequisite listed.</p>'}`:""}
+ ${c.desc?`<details class="small"><summary>What it covers</summary><p>${esc(c.desc)}</p></details>`:""}
+ ${!s?"<h3>Grades</h3><p>No letter grades on record for this course.</p>":`
+ ${ids.length>1?`<h3>Whose grades</h3><div class="chips" style="margin-top:8px"><button data-p="" aria-pressed="${P===""}">All profs</button>${ids.map(x=>`<button data-p="${x.i}" aria-pressed="${P===String(x.i)}">${esc(profOf(x.i))}${now.has(lower[x.i])?", this spring":""}</button>`).join("")}</div>`:""}
+ <div class="figs"><span><b>${f2(s.avg)}</b>average</span><span><b>${pc(s.top)}</b>got AB or better</span><span><b>${pc(s.low)}</b>got CD or below</span><span><b>${s.n}</b>student${s.n===1?"":"s"} graded</span></div>${s.n<20?'<p class="warn small">Fewer than 20 students, so one or two grades can swing these numbers.</p>':""}
+ <h3>Grades given</h3><div class="gr">${s.g.map((v,i)=>`<div tabindex="0" data-tip="${v} of ${s.n} students got ${G[i]}" aria-label="${G[i]}: ${v} students, ${pc(v/s.n)}"><div class="bx"><span>${v?v/s.n<.005?"<1%":pc(v/s.n):""}</span><i style="height:${v/max*84}%"></i></div><b>${G[i]}</b></div>`).join("")}</div>
+ <h3>Average each semester</h3><div id="trend"></div>
+ ${ids.length>1?`<h3>By prof</h3><div class="scroll pt"><table><thead><tr><th>Prof</th><th>Average</th><th style="width:34%"><span class="small">0 to 10</span></th><th>AB or better</th><th>Students</th></tr></thead><tbody>${ids.map(x=>`<tr><td>${esc(profOf(x.i))}${now.has(lower[x.i])?" <b>this spring</b>":""}</td><td class="num"><b>${f2(x.s.avg)}</b></td><td><div class="b" style="width:${x.s.avg*10}%"></div></td><td class="num">${pc(x.s.top)}</td><td class="num ${x.s.n<20?"warn":""}">${x.s.n}</td></tr>`).join("")}</tbody></table></div><p class="small mut">Courses taught by several profs together count for each of them.</p>`:""}
+ <h3>Every run</h3><div class="scroll" style="margin-top:8px"><table><thead><tr><th>Semester</th><th>Prof</th><th>Average</th>${G.map(g=>`<th>${g}</th>`).join("")}</tr></thead><tbody>${runs.map(r=>{const q=sum([r]);return q?`<tr><td>${D.sems[r[0]]}</td><td>${esc(r[1].map(profOf).join(", "))}</td><td class="num"><b>${f2(q.avg)}</b></td>${r[2].map(v=>`<td class="num">${v||""}</td>`).join("")}</tr>`:""}).join("")}</tbody></table></div>`}</article>`;
+ if(s)trend(runs)}
+function trend(runs){const el=$("trend"),w=Math.min(760,el.clientWidth),h=230,L=26,T=22,Bm=34,pts=D.sems.map((x,i)=>({x,i,s:sum(runs.filter(r=>r[0]===i))})).filter(p=>p.s).map(p=>({...p,k:D.sems.length-1-p.i})),lo=Math.min(5,Math.floor(Math.min(...pts.map(p=>p.s.avg)))),X=k=>L+24+k*(w-L-48)/(D.sems.length-1),Yy=v=>T+(10-v)/(10-lo)*(h-T-Bm),sh=x=>x.replace(/^20(\d\d)-(\d\d) (\w)\w\w?.*/,(m,a,b,t)=>(t==="A"?"Aut ":"Spr ")+(t==="A"?a:b));pts.sort((a,b)=>a.k-b.k);let g="";
+ for(let v=lo;v<=10;v++)g+=`<line x1="${L}" x2="${w}" y1="${Yy(v)}" y2="${Yy(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Yy(v)+4}" text-anchor="end">${v}</text>`;
+ D.sems.forEach((x,i)=>{const k=D.sems.length-1-i;if(w>520||k%2===0)g+=`<text x="${X(k)}" y="${h-10}" text-anchor="middle">${sh(x)}</text>`});
+ g+=`<path d="${pts.map((p,i)=>(i?"L":"M")+X(p.k)+" "+Yy(p.s.avg)).join("")}" fill="none" stroke="var(--acc)" stroke-width="2"/>`+pts.map((p,i)=>`<g role="img" tabindex="0" data-tip="${p.x}: average ${f2(p.s.avg)}, ${p.s.n} students" aria-label="${p.x}: average ${f2(p.s.avg)}, ${p.s.n} students"><circle cx="${X(p.k)}" cy="${Yy(p.s.avg)}" r="16" style="fill:transparent;stroke:none"/><circle cx="${X(p.k)}" cy="${Yy(p.s.avg)}" r="6"/></g>${i===pts.length-1?`<text class="v" x="${X(p.k)}" y="${Yy(p.s.avg)-12}" text-anchor="middle">${f2(p.s.avg)}</text>`:""}`).join("");
+ el.innerHTML=`<svg width="${w}" height="${h}" role="group" aria-label="Average grade by semester">${g}</svg>`}
+let keepY=0,NOW=null;// NOW: the course page being shown
+function route(){const code=decodeURIComponent(location.hash.slice(1)).replace(/\s/g,"").toUpperCase(),c=BY.get(code),was=!$("detail").hidden;NOW=c;$("detail").hidden=!c;$("browse").hidden=!!c;$("filters").hidden=$("ft").hidden=!!c;document.querySelector("main").style.gridTemplateColumns=c?"minmax(0,1fr)":"";
+ if(c){P="";detail(c);scrollTo(0,0);$("detail").querySelector("h2").focus({preventScroll:true})}else{document.title="Course stats, IIT Bombay";draw();if(was)scrollTo(0,keepY)}}
+addEventListener("hashchange",route);addEventListener("resize",()=>{if(NOW&&$("trend"))trend(P===""?NOW.runs:NOW.runs.filter(r=>r[1].includes(+P)))});
+const flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x],change=()=>{lim=60;draw()},typed=(id,v)=>["lev","off"].includes(id)?+v:v;
+document.addEventListener("click",e=>{const a=e.target.closest("a.r");if(a)keepY=scrollY;const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.slot){F.slot=flip(F.slot,d.slot);change();document.querySelector(`[data-slot="${d.slot}"]`)?.focus({preventScroll:true})}else if(d.f){F[d.f]=flip(F[d.f],typed(d.f,d.v));change();document.querySelector(`[data-f="${d.f}"][data-v="${d.v}"]`)?.focus({preventScroll:true})}
+ else if(d.off){F[d.off]=Array.isArray(F[d.off])?F[d.off].filter(x=>String(x)!==d.v):DEF[d.off];change()}else if(d.clear||b.id==="clear"){F=structuredClone(DEF);change()}
+ else if("p"in d){P=d.p;const y=scrollY;detail(NOW);scrollTo(0,y);document.querySelector(`[data-p="${P}"]`)?.focus({preventScroll:true})}else if(b.id==="ft"){const o=$("filters").classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Hide filters":"Show filters"}else if(b.id==="more"){lim+=60;draw()}});
+const tip=e=>{const t=e.target.closest?.("[data-tip]");$("tip").hidden=!t;if(!t)return;$("tip").textContent=t.dataset.tip;const r=t.getBoundingClientRect(),q=$("tip").getBoundingClientRect();$("tip").style.left=Math.max(6,Math.min(innerWidth-q.width-6,r.left+r.width/2-q.width/2))+"px";$("tip").style.top=Math.max(6,r.top-q.height-6)+"px"};
+document.addEventListener("pointerover",tip);document.addEventListener("focusin",tip);addEventListener("scroll",()=>$("tip").hidden=true,{passive:true});
+const opts=(id,first,L)=>$(id).innerHTML=`<option value="">${first}</option>`+L.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+const home=Object.entries(DEPTS).map(([k,v])=>[k,v[0]]),known=new Set(Object.entries(DEPTS).flatMap(([k,v])=>v.length>1?v.slice(1):[k])),extra=[...new Set(C.map(c=>c.dept))].filter(d=>!known.has(d)).sort();
+opts("dept","Any department",[...home,...extra.map(d=>[d,`${d} courses`])]);opts("me","Show all",home);opts("from","Any",[510,570,630,840].map(t=>[t,hhmm(t)]));opts("to","Any",[750,930,1020].map(t=>[t,hhmm(t)]));
+opts("min","Any",[6,7,7.5,8,8.5,9].map(x=>[x,x]));opts("top","Any",[.25,.5,.75].map(x=>[x,pc(x)+"+"]));opts("size","Any",[20,50,100,200].map(x=>[x,x+"+"]));opts("fail","Any",[0,.02,.05,.1].map(x=>[x,pc(x)]));opts("cr","Any",[["s","3 or fewer"],[4,4],[6,6],["8","8+"]]);opts("seats","Any",[30,60,100,200].map(x=>[x,x+"+"]));
+for(const id of SEL)$(id).onchange=()=>{F[id]=$(id).value;change()};$("proj").onchange=()=>{F.proj=$("proj").checked;change()};$("q").oninput=()=>{F.q=$("q").value;change()};$("sort").onchange=change;
+route();
+</script></body></html>

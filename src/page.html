@@ -27,7 +27,7 @@ input[type=number],input[type=search],textarea,select{font:inherit;color:inherit
 .ev small{display:block;font-size:12.5px}.ev.short small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{display:flex;height:34px;margin:18px 0 6px;gap:2px}.bar span{color:#fff;font:600 14px/34px var(--disp);padding-left:8px;overflow:hidden;white-space:nowrap;min-width:0}.bar .core{background:var(--ink);color:var(--card)}.bar .free{background:var(--soft);color:var(--mut)}
 .good{color:var(--k2)}.amber{color:var(--k4)}@media(prefers-color-scheme:dark){.good{color:#6fd3bf}.amber{color:#e3c26a}}.pre{font-size:13px;padding:1px 7px;margin:1px 0}.pre[aria-pressed=true]::before{content:"✓ "}.checks{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.chk{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:8px 0}.chk p{margin:2px 0}#quick{margin-top:6px}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:12px 0 44px}.slot{display:grid;grid-template-columns:46px minmax(0,1fr);background:var(--card);border-radius:5px;overflow:hidden}.slot>b{font:600 22px/1 var(--disp);display:grid;place-items:center;background:var(--k,var(--soft));color:var(--kt,var(--mut))}.slot>div{padding:8px 12px 10px;min-width:0}.slot select{width:100%;margin-top:3px;text-overflow:ellipsis}.bk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 8px;align-items:center;margin-top:8px;font-size:13px}.bk select{margin:0;padding:3px 6px}.lost{margin-top:8px;font-size:13px;padding:2px 9px}.slot.mine select[data-slot]{border:2px solid var(--acc);font-weight:600}.bar .later{opacity:.62}.drop{color:var(--bad);font-weight:600;font-size:13.5px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:12px 0 44px}.slot{display:grid;grid-template-columns:46px minmax(0,1fr);background:var(--card);border-radius:5px;overflow:hidden}.slot>b{font:600 22px/1 var(--disp);display:grid;place-items:center;background:var(--k,var(--soft));color:var(--kt,var(--mut))}.slot>div{padding:8px 12px 10px;min-width:0}.slot select{width:100%;margin-top:3px;text-overflow:ellipsis}.bk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 8px;align-items:center;margin-top:8px;font-size:13px}.bk select{margin:0;padding:3px 6px}.lost{margin-top:8px;font-size:13px;padding:2px 9px}.slot.mine select[data-slot]{border:2px solid var(--acc);font-weight:600}.bar .later{text-decoration:line-through;box-shadow:inset 0 -6px 0 rgba(0,0,0,.45)}.drop{color:var(--bad);font-weight:600;font-size:13.5px}
 .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:16px;margin:16px 0 44px}.c{background:var(--card);border-top:7px solid var(--k);padding:14px 18px 16px;border-radius:3px 3px 10px 10px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.tag{font-weight:600;font-size:13.5px;margin-right:12px}.acts{display:flex;gap:5px;flex-shrink:0}.acts button{font-size:13px;padding:2px 9px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}.tools input{flex:1;min-width:200px}.scroll{overflow:auto;max-height:640px;background:var(--card);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:var(--ink);color:var(--card);z-index:1}th button{border:0;padding:0;font:600 14px var(--disp);background:none;white-space:nowrap}td input[type=number]{width:54px}tr.off td{color:var(--mut)}
@@ -43,8 +43,9 @@ main.new{grid-template-columns:minmax(0,1fr);max-width:1000px}main.new .results,
 .bks{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px}.bks li{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line)}.bks li>span:last-child{display:flex;gap:3px;flex-shrink:0}.bks button{padding:0 7px;font-size:13px}.slot .add{font-size:13px;padding:3px 6px;margin-top:6px}.sug{font-size:13px;margin-top:6px}.sug button{font-size:13px;padding:1px 8px;margin:2px 3px 0 0;text-align:left}
 .cardsfoot{font-size:13.5px;margin-top:28px}td .acts{flex-direction:column}button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:860px){main.new aside{padding:18px 14px}.board{grid-template-columns:minmax(0,1fr)}.board .slot{min-width:0}}
+nav{display:flex;gap:22px;margin-bottom:18px;font:600 16px var(--disp)}nav a{color:var(--acc)}
 </style></head><body>
-<header><h1>Your spring timetable, 2026-27</h1><p class="mut">Clash-free timetables for the slots and credits you have left. Everything you enter stays in this browser.</p></header>
+<header><nav><b aria-current="page">Timetable planner</b><a href="stats.html">Course stats</a></nav><h1>Your spring timetable, 2026-27</h1><p class="mut">Clash-free timetables for the slots and credits you have left. Everything you enter stays in this browser.</p></header>
 <div id="msg" role="status" hidden></div>
 <main id="main"><aside>
 <fieldset><legend>About you</legend>
@@ -77,12 +78,17 @@ main.new{grid-template-columns:minmax(0,1fr);max-width:1000px}main.new .results,
 <section id="slots"><h2>Choose by slot</h2><p class="mut small">Pick a course in any slot and the planner fills the rest around it. Add as many backups as you like, in the order you'd want them. If you don't get a course, press "Didn't get it": the first backup that works takes its place and your other courses stay put.</p><div class="board" id="board"></div></section>
 <section><h2>The courses in this timetable</h2><div class="cs" id="cards"></div></section>
 <section><h2>All courses</h2><div class="tools"><input type="search" id="find" aria-label="Search courses" placeholder="Search code, name or professor"><select id="kindf" aria-label="Tag"><option value="">Any tag</option><option value="A">Advanced</option><option value="S">Interdisciplinary STEM</option><option value="H">HASMED</option></select><select id="slotf" aria-label="Slot"></select><select id="show" aria-label="Which courses to show"><option value="fit">Suggested courses</option><option value="ok">Everything I can take</option><option value="all">All, with the reason if blocked</option></select></div><p class="mut small" id="n"></p><div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></section>
-<p class="mut cardsfoot">Unofficial. Courses and past grades come from nirraaav.github.io/asc, prerequisites from ASC's prerequisite file, saved on /*DATE*/. Check everything on ASC before you register.</p></div></main>
+<p class="mut cardsfoot">Unofficial. Courses and past grades come from nirraaav.github.io/asc, prerequisites from ASC's prerequisite file, saved on /*DATE*/. Check everything on ASC before you register.<span id="counts" hidden> This site counts visits and which buttons get used, without cookies. It never sends your department, courses or anything you type.</span></p></div></main>
 <script>/*ENGINE*/</script>
 <script id="names" type="application/json">/*NAMES*/</script>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 "use strict";
+// Anonymous usage counts through GoatCounter. Off while COUNTER is empty, and only ever on for the public site.
+// Sends a fixed event name, once per visit. Never send anything the student entered.
+const COUNTER="",counted=new Set();
+function count(name,title){if(!COUNTER||location.hostname!=="syakuma.github.io"||counted.has(name))return;counted.add(name);
+ const i=new Image();i.referrerPolicy="no-referrer";i.src=`https://${COUNTER}.goatcounter.com/count?p=${encodeURIComponent(name)}&t=${encodeURIComponent(title)}${name[0]==="/"?"":"&e=true"}&rnd=${Math.random().toString(36).slice(2)}`}
 const $=id=>document.getElementById(id),E=Engine,KEY="semester-planner-2026-27-spring";
 const COURSES=JSON.parse($("data").textContent),BY=new Map(COURSES.map(c=>[c.code,c])),NAMES=JSON.parse($("names").textContent);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -137,7 +143,7 @@ const backIn=c=>Object.keys(S.back).find(s=>S.back[s].includes(c));
 function backSlot(c,C){const ss=[...new Set(E.freeOpts(c,{...C,only:{}}).flatMap(o=>o.slots))].filter(s=>E.SLOTS[s]),p=result.plans[cur];return ss.find(s=>p?.items.some(x=>x.opt.slots[0]===s))||ss[0]}
 function acts(c,b,C){const p=c.code in S.pick,x=S.exclude.includes(c.code),k=backIn(c.code);
  return`<span class="acts"><button data-pin="${c.code}" aria-pressed="${p}" aria-label="Keep ${c.code} in every timetable" ${b&&!p&&!x?"disabled":""}>Keep</button>${C?`<button data-bk="${c.code}" aria-pressed="${!!k}" aria-label="Add ${c.code} as a backup" ${!k&&(b||result.plans[cur]?.items.some(x=>x.c===c)||!backSlot(c,C))?"disabled":""}>Backup</button>`:""}<button data-ex="${c.code}" aria-pressed="${x}" aria-label="Never suggest ${c.code}">Drop</button></span>`}
-function more(c){return`<details class="small"><summary>Details</summary><p>${esc(c.desc)||"No description on ASC."}</p>${c.hist.length?`<p><b>Past runs</b></p>${c.hist.map(h=>`<p class="num">${esc(h[0])}: ${f2(h[2])} (${h[3]} students) ${esc(h[1])}${h[4]?" (same prof)":""}</p>`).join("")}`:""}</details>`}
+function more(c){return`<p class="small"><a href="stats.html#${c.code}" style="color:var(--acc)">Grade stats for ${show(c.code)}</a></p><details class="small"><summary>Details</summary><p>${esc(c.desc)||"No description on ASC."}</p>${c.hist.length?`<p><b>Past runs</b></p>${c.hist.map(h=>`<p class="num">${esc(h[0])}: ${f2(h[2])} (${h[3]} students) ${esc(h[1])}${h[4]?" (same prof)":""}</p>`).join("")}`:""}</details>`}
 const match=c=>c.hits.length?`<p class="small">Matches ${esc(c.hits.join(", "))}.</p>`:"";
 let HUE=new Map();
 // One colour per course, kept the same across plans unless two courses in a plan would share it.
@@ -200,7 +206,7 @@ function drawSide(){$("main").classList.toggle("new",!S.ready);$("start").disabl
 function go(plan=0){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}const y=scrollY;applyInterest();drawSide();if(S.ready){result=E.solveAround(COURSES,cfg());cur=Math.min(plan,Math.max(0,result.plans.length-1));drawPlan();drawBoard();drawTable()}scrollTo(0,y)}
 function say(t,undo){UNDO=undo||null;$("msg").hidden=!t;$("msg").innerHTML=t?`<span>${t}</span><span class="acts">${undo?'<button data-undo="1">Undo</button>':""}<button data-hide="1" aria-label="Hide this message">×</button></span>`:""}
 const flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
-function addBack(s,c){const k=backIn(c);if(k&&k!==s)S.back[k]=S.back[k].filter(x=>x!==c);const a=S.back[s]??=[];if(!a.includes(c))a.push(c);return a.indexOf(c)+1}
+function addBack(s,c){count("added-backup","Added a backup");const k=backIn(c);if(k&&k!==s)S.back[k]=S.back[k].filter(x=>x!==c);const a=S.back[s]??=[];if(!a.includes(c))a.push(c);return a.indexOf(c)+1}
 // Most courses are 6 credits, so a new credit budget resets the number of courses.
 const fit=()=>{S.count=Math.min(8,Math.max(1,S.hasmed,Math.floor(room()/6)))};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,old=structuredClone(S);
@@ -212,13 +218,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  else if(d.bk){const k=backIn(d.bk);if(k){S.back[k]=S.back[k].filter(x=>x!==d.bk);say(`${show(d.bk)} is no longer a backup.`,old)}else{const s=backSlot(BY.get(d.bk),cfg());say(`${show(d.bk)} is backup ${addBack(s,d.bk)} for slot ${s}.`,old)}go(cur)}
  else if(d.addb){addBack(d.addb,d.c);go(cur)}else if(d.unback){S.back[d.unback]=S.back[d.unback].filter(x=>x!==d.c);go(cur)}
  else if(d.up){const a=S.back[d.up],i=a.indexOf(d.c);[a[i-1],a[i]]=[a[i],a[i-1]];go(cur)}
- else if(d.lost){// Fix the other courses, drop this one, and put in the first saved backup that works.
+ else if(d.lost){count("didnt-get-it","Pressed Didn't get it");// Fix the other courses, drop this one, and put in the first saved backup that works.
   const p=result.plans[cur],s=d.lost,x=p.items.find(y=>y.opt.slots.includes(s)),L=E.slotBackups(COURSES,result.cfg,p,s),n=(S.back[s]||[]).find(c=>L.some(r=>r.c.code===c&&!r.no));
   for(const y of p.items)if(y!==x)S.pick[y.c.code]=y.opt.slots[0];delete S.pick[x.c.code];if(!S.exclude.includes(x.c.code))S.exclude.push(x.c.code);
   if(n){S.pick[n]=s;S.back[s]=S.back[s].filter(c=>c!==n)}say(`${show(x.c.code)} dropped. ${n?`${show(n)} takes its place in slot ${s}.`:"No saved backup works, so the planner filled the gap."}`,old);go()}
  else if(d.done){const r=new RegExp("\\b"+d.done.replace(/(\d)/,"\\s?$1")+"\\b[,;]?\\s*","ig");S.done=cfg().done.has(d.done)?S.done.replace(r,"").replace(/[,\s]+$/,""):[S.done.trim().replace(/,$/,""),show(d.done)].filter(Boolean).join(", ");go()}
  else if(d.tab){cur=+d.tab;drawPlan();drawBoard();drawTable()}else if(d.sort){sort=[d.sort,sort[0]===d.sort?-sort[1]:(d.sort==="code"||d.sort==="slot"?1:-1)];drawTable()}
- else if(b.id==="start"){S.ready=true;fit();go();scrollTo(0,0)}else if(b.id==="reset"){S=structuredClone(DEF);say("Everything cleared.",old);go();scrollTo(0,0)}});
+ else if(b.id==="start"){count("made-timetable","Made a timetable");S.ready=true;fit();go();scrollTo(0,0)}else if(b.id==="reset"){count("start-over","Pressed Start over");S=structuredClone(DEF);say("Everything cleared.",old);go();scrollTo(0,0)}});
 for(const k of W2){$(k).oninput=()=>{$(k+"v").textContent=$(k).value};$(k).onchange=()=>{S[k]=+$(k).value;go()}}
 for(const k of NUM)$(k).onchange=()=>{const i=$(k);S[k]=Math.min(+i.max,Math.max(+i.min,i.value===""?DEF[k]:Math.round(+i.value)));i.value=S[k];if(k==="total"||k==="other")fit();S.count=Math.max(S.count,S.hasmed+S.needA+S.needS,1);go()};
 for(const k of SELS)$(k).onchange=()=>{S[k]=$(k).value;go()};for(const k of["minOwn","minLevel"])$(k).onchange=()=>{S[k]=+$(k).value;go()};
@@ -226,7 +232,7 @@ for(const k of["done","words"])$(k).onchange=()=>{S[k]=$(k).value;go()};$("find"
 $("addhave").onchange=()=>{const i=$("addhave"),L=codes(i.value),bad=L.filter(c=>!BY.has(c));if(!i.value.trim())return;$("haveerr").textContent=!L.length?"Type a course code, such as MA 106.":bad.length?`${bad.map(show).join(", ")} isn't running this semester.`:"";
  for(const c of L)if(BY.has(c)&&!(c in S.have)){S.have[c]=BY.get(c).opts[0]?optKey(BY.get(c).opts[0]):"";delete S.pick[c]}i.value="";fit();go()};
 $("have").onchange=e=>{const c=e.target.dataset.sec;if(c){S.have[c]=e.target.value;go()}};
-$("board").onchange=e=>{const k=e.target.dataset,v=e.target.value;if(k.backadd){if(v)addBack(k.backadd,v);go(cur);document.querySelector(`[data-backadd="${k.backadd}"]`)?.focus({preventScroll:true});return}const s=k.slot;if(!s)return;for(const c of mine(s))delete S.pick[c];S.busy=S.busy.filter(x=>x!==s);if(v==="-")S.busy.push(s);else if(v)S.pick[v]=s;go();document.querySelector(`[data-slot="${s}"]`)?.focus({preventScroll:true})};
+$("board").onchange=e=>{const k=e.target.dataset,v=e.target.value;if(k.backadd){if(v)addBack(k.backadd,v);go(cur);document.querySelector(`[data-backadd="${k.backadd}"]`)?.focus({preventScroll:true});return}const s=k.slot;if(!s)return;for(const c of mine(s))delete S.pick[c];S.busy=S.busy.filter(x=>x!==s);if(v==="-")S.busy.push(s);else if(v){S.pick[v]=s;count("picked-course","Picked a course by slot")}go();document.querySelector(`[data-slot="${s}"]`)?.focus({preventScroll:true})};
 $("tb").addEventListener("change",e=>{const c=e.target.dataset.fit;if(!c)return;S.fit[c]=Math.min(10,Math.max(0,+e.target.value||0));go(cur)});
 $("dept").innerHTML='<option value="">Choose your department</option>'+Object.entries(DEPTS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
 $("programme").innerHTML=Object.entries(PROG).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
@@ -234,4 +240,5 @@ $("minOwn").innerHTML=$("minLevel").innerHTML=[0,200,300,400,500,600].map(n=>`<o
 $("slotf").innerHTML='<option value="">Any slot</option>'+SL.map(s=>`<option value="${s}">Slot ${s}</option>`).join("");
 $("codes").innerHTML=COURSES.map(c=>`<option value="${show(c.code)}">${esc(c.name)}</option>`).join("");
 go();
+$("counts").hidden=!COUNTER;count("/","Course planner");if(S.ready)count("came-back","Opened with a saved timetable");
 </script></body></html>

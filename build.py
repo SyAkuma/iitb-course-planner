@@ -1,4 +1,4 @@
-"""Build index.html from the public ASC course data.
+"""Build index.html (planner) and stats.html (course stats) from the public ASC course data.
 
   python build.py            use the saved copy of the data
   python build.py --refresh  download the latest data first
@@ -145,6 +145,38 @@ def build(refresh=False):
     return out, {c: names[c] for c in sorted(used) if c in names}
 
 
+def kind(tag):
+    return "H" if "HASMED" in tag else "S" if "STEM" in tag else "A" if "Advanced" in tag else "?"
+
+
+def build_stats(courses):
+    """Every course with grades or running now. A run is [semester index, prof indexes, students per grade]."""
+    history = load("history", False)
+    sems = sorted({h["Semester"] for h in history}, key=lambda s: (s[:7], "Spring" in s), reverse=True)
+    order = ["AP", "AA", "AB", "BB", "BC", "CC", "CD", "DD", "FF", "FR"]
+    profs, runs, first = {}, collections.defaultdict(dict), {}
+    for h in history:
+        code = base(h["Code"])
+        first.setdefault(code, {"name": clean(h["Name"]), "tag": ""})
+        first[code]["tag"] = first[code]["tag"] or h["Tag"]
+        who = tuple(profs.setdefault(p, len(profs)) for p in people(h["Instructor"]))
+        row = runs[code].setdefault((sems.index(h["Semester"]), who), [0] * len(order))  # sections of one run are added up
+        for i, g in enumerate(order):
+            row[i] += int(h[g] or 0)
+    keep = ("code", "name", "dept", "num", "kind", "credits", "profs", "limit", "taught", "opts", "rules", "desc")
+    out = [{**{k: c[k] for k in keep}, "now": True} for c in courses]
+    for code in sorted(set(first) - {c["code"] for c in courses}):
+        m = re.match(r"([A-Z]+)(\d+)", code)
+        if m:
+            dept, num = m.groups()
+            name = first[code]["name"]
+            out.append({"code": code, "name": name, "dept": dept, "num": int(num[:3]), "kind": kind(first[code]["tag"]),
+                        "taught": not re.search(r"project|seminar|thesis|dissertation|supervised|communication skills|field work|internship|training", name, re.I)})
+    for c in out:
+        c["runs"] = [[s, list(w), g] for (s, w), g in sorted(runs[c["code"]].items()) if sum(g)]
+    return {"sems": sems, "profs": list(profs), "courses": [c for c in out if c.get("now") or c["runs"]]}
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     data, names = build("--refresh" in sys.argv)
@@ -153,4 +185,13 @@ if __name__ == "__main__":
     page = (HERE / "src" / "page.html").read_text(encoding="utf-8")
     page = page.replace("/*ENGINE*/", (HERE / "src" / "engine.js").read_text(encoding="utf-8")).replace("/*DATE*/", datetime.date.fromtimestamp((HERE / "data" / "courses.csv").stat().st_mtime).strftime("%d %b %Y")).replace("/*DATA*/", blob).replace("/*NAMES*/", json.dumps(names, ensure_ascii=False).replace("<", "\\u003c"))
     (HERE / "index.html").write_text(page, encoding="utf-8")
+    planner = (HERE / "src" / "page.html").read_text(encoding="utf-8")
+    stats_page = (HERE / "src" / "stats.html").read_text(encoding="utf-8")
+    stats_data = build_stats(data)
+    for mark, text in {"/*PAGECSS*/": re.search(r"<style>(.*?)</style>", planner, re.S)[1], "/*DEPTS*/": re.search(r"const DEPTS=(\{.*?\});", planner)[1],
+                       "/*ENGINE*/": (HERE / "src" / "engine.js").read_text(encoding="utf-8"), "/*DATE*/": datetime.date.fromtimestamp((HERE / "data" / "courses.csv").stat().st_mtime).strftime("%d %b %Y"),
+                       "/*STATS*/": json.dumps(stats_data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}.items():
+        stats_page = stats_page.replace(mark, text)
+    (HERE / "stats.html").write_text(stats_page, encoding="utf-8")
+    print(f"Built stats.html with {len(stats_data['courses'])} courses")
     print(f"Built index.html with {len(data)} courses")
