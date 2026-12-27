@@ -14,7 +14,7 @@ Finds clash-free timetables for the slots and credits you have left.
 - Filter courses by slot, tag, department, class times, grading, credits and more.
 - See each course's grade breakdown, its average by semester and by prof, and every past run.
 
-What you enter stays in your browser.
+What you enter stays in your browser. The site counts visits and which buttons get used, without cookies, through GoatCounter.
 
 **Unofficial.** This is not run by IIT Bombay. Check everything on ASC before you register.
 

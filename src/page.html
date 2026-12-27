@@ -41,7 +41,7 @@ aside select,aside input[list]{width:100%}input[list]{font:inherit;color:inherit
 main.new{grid-template-columns:minmax(0,1fr);max-width:1000px}main.new .results,main.new .after{display:none}main.new aside{background:var(--card);border-radius:10px;padding:26px 28px;columns:2 340px;column-gap:44px}main.new aside>*{break-inside:avoid}main.new #start{display:block;width:100%;margin:0}
 #msg{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--card);border-radius:5px;padding:8px 14px;margin:8px auto 0;max-width:1384px;display:flex;justify-content:space-between;gap:12px;align-items:center}#msg[hidden]{display:none}#msg button{color:var(--ink)}
 .bks{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px}.bks li{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line)}.bks li>span:last-child{display:flex;gap:3px;flex-shrink:0}.bks button{padding:0 7px;font-size:13px}.slot .add{font-size:13px;padding:3px 6px;margin-top:6px}.sug{font-size:13px;margin-top:6px}.sug button{font-size:13px;padding:1px 8px;margin:2px 3px 0 0;text-align:left}
-.cardsfoot{font-size:13.5px;margin-top:28px}td .acts{flex-direction:column}button:disabled{opacity:.5;cursor:not-allowed}
+footer{max-width:1440px;margin:auto;padding:0 28px 40px}.cardsfoot{font-size:13.5px;margin-top:28px}td .acts{flex-direction:column}button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:860px){main.new aside{padding:18px 14px}.board{grid-template-columns:minmax(0,1fr)}.board .slot{min-width:0}}
 nav{display:flex;gap:22px;margin-bottom:18px;font:600 16px var(--disp)}nav a{color:var(--acc)}
 </style></head><body>
@@ -77,18 +77,14 @@ nav{display:flex;gap:22px;margin-bottom:18px;font:600 16px var(--disp)}nav a{col
 <div class="results"><section aria-live="polite"><h2>Best timetables</h2><div class="tabs" id="tabs"></div><div id="plan"></div></section>
 <section id="slots"><h2>Choose by slot</h2><p class="mut small">Pick a course in any slot and the planner fills the rest around it. Add as many backups as you like, in the order you'd want them. If you don't get a course, press "Didn't get it": the first backup that works takes its place and your other courses stay put.</p><div class="board" id="board"></div></section>
 <section><h2>The courses in this timetable</h2><div class="cs" id="cards"></div></section>
-<section><h2>All courses</h2><div class="tools"><input type="search" id="find" aria-label="Search courses" placeholder="Search code, name or professor"><select id="kindf" aria-label="Tag"><option value="">Any tag</option><option value="A">Advanced</option><option value="S">Interdisciplinary STEM</option><option value="H">HASMED</option></select><select id="slotf" aria-label="Slot"></select><select id="show" aria-label="Which courses to show"><option value="fit">Suggested courses</option><option value="ok">Everything I can take</option><option value="all">All, with the reason if blocked</option></select></div><p class="mut small" id="n"></p><div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></section>
-<p class="mut cardsfoot">Unofficial. Courses and past grades come from nirraaav.github.io/asc, prerequisites from ASC's prerequisite file, saved on /*DATE*/. Check everything on ASC before you register.<span id="counts" hidden> This site counts visits and which buttons get used, without cookies. It never sends your department, courses or anything you type.</span></p></div></main>
+<section><h2>All courses</h2><div class="tools"><input type="search" id="find" aria-label="Search courses" placeholder="Search code, name or professor"><select id="kindf" aria-label="Tag"><option value="">Any tag</option><option value="A">Advanced</option><option value="S">Interdisciplinary STEM</option><option value="H">HASMED</option></select><select id="slotf" aria-label="Slot"></select><select id="show" aria-label="Which courses to show"><option value="fit">Suggested courses</option><option value="ok">Everything I can take</option><option value="all">All, with the reason if blocked</option></select></div><p class="mut small" id="n"></p><div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></section></div></main>
+<footer><p class="mut cardsfoot">Unofficial. Courses and past grades come from nirraaav.github.io/asc, prerequisites from ASC's prerequisite file, saved on /*DATE*/. Check everything on ASC before you register.<span id="counts" hidden> This site counts visits and which buttons get used, without cookies. It never sends your department, courses or anything you type.</span></p></footer>
 <script>/*ENGINE*/</script>
 <script id="names" type="application/json">/*NAMES*/</script>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 "use strict";
-// Anonymous usage counts through GoatCounter. Off while COUNTER is empty, and only ever on for the public site.
-// Sends a fixed event name, once per visit. Never send anything the student entered.
-const COUNTER="",counted=new Set();
-function count(name,title){if(!COUNTER||location.hostname!=="syakuma.github.io"||counted.has(name))return;counted.add(name);
- const i=new Image();i.referrerPolicy="no-referrer";i.src=`https://${COUNTER}.goatcounter.com/count?p=${encodeURIComponent(name)}&t=${encodeURIComponent(title)}${name[0]==="/"?"":"&e=true"}&rnd=${Math.random().toString(36).slice(2)}`}
+/*COUNT*/
 const $=id=>document.getElementById(id),E=Engine,KEY="semester-planner-2026-27-spring";
 const COURSES=JSON.parse($("data").textContent),BY=new Map(COURSES.map(c=>[c.code,c])),NAMES=JSON.parse($("names").textContent);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");

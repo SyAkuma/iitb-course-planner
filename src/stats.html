@@ -32,10 +32,11 @@ main{display:grid}.chips button{font-size:13.5px;padding:3px 9px}aside select{wi
 <div class="results"><div id="browse"><section><h2>Pick a slot</h2><p class="small mut">The stronger the colour, the more courses match your other filters. Choose one or more slots to see them below.</p><div class="map"><div class="week" id="map"></div></div></section>
 <section><div class="top"><h2 id="n" aria-live="polite"></h2><label class="small">Sort by <select id="sort"><option value="avg">Highest average</option><option value="low">Lowest average</option><option value="top">Most AB or better</option><option value="n">Most students graded</option><option value="slot">Slot</option><option value="code">Course code</option></select></label></div><p class="small mut" id="small">When sorting by grades, classes with fewer than 20 students graded come last.</p><div class="active" id="active"></div><div class="list" id="list"></div><button id="more">Show more</button></section></div>
 <div id="detail" hidden></div>
-<p class="mut cardsfoot">Unofficial. Data from nirraaav.github.io/asc, prerequisites from ASC's prerequisite file, saved on /*DATE*/. Averages here count letter grades only (AP and AA 10, AB 9, BB 8, BC 7, CC 6, CD 5, DD 4, FF and FR 0), so they can differ from ASC's.</p></div></main><div id="tip" hidden></div>
+<p class="mut cardsfoot">Unofficial. Data from nirraaav.github.io/asc, prerequisites from ASC's prerequisite file, saved on /*DATE*/. Averages here count letter grades only (AP and AA 10, AB 9, BB 8, BC 7, CC 6, CD 5, DD 4, FF and FR 0), so they can differ from ASC's.<span id="counts" hidden> This site counts visits and which buttons get used, without cookies. It never sends your department, courses or anything you type.</span></p></div></main><div id="tip" hidden></div>
 <script>/*ENGINE*/</script><script id="data" type="application/json">/*STATS*/</script>
 <script>
 "use strict";
+/*COUNT*/
 const $=id=>document.getElementById(id),D=JSON.parse($("data").textContent),G=["AP","AA","AB","BB","BC","CC","CD","DD","FF","FR"],PT=[10,10,9,8,7,6,5,4,0,0];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),show=c=>c.replace(/^([A-Z]+)/,"$1 "),f2=x=>x.toFixed(2),pc=x=>Math.round(x*100)+"%";
 const DEPTS=/*DEPTS*/,DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],hhmm=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
@@ -102,9 +103,9 @@ function trend(runs){const el=$("trend"),w=Math.min(760,el.clientWidth),h=230,L=
  el.innerHTML=`<svg width="${w}" height="${h}" role="group" aria-label="Average grade by semester">${g}</svg>`}
 let keepY=0,NOW=null;// NOW: the course page being shown
 function route(){const code=decodeURIComponent(location.hash.slice(1)).replace(/\s/g,"").toUpperCase(),c=BY.get(code),was=!$("detail").hidden;NOW=c;$("detail").hidden=!c;$("browse").hidden=!!c;$("filters").hidden=$("ft").hidden=!!c;document.querySelector("main").style.gridTemplateColumns=c?"minmax(0,1fr)":"";
- if(c){P="";detail(c);scrollTo(0,0);$("detail").querySelector("h2").focus({preventScroll:true})}else{document.title="Course stats, IIT Bombay";draw();if(was)scrollTo(0,keepY)}}
+ if(c){count("viewed-course","Opened a course's grades");P="";detail(c);scrollTo(0,0);$("detail").querySelector("h2").focus({preventScroll:true})}else{document.title="Course stats, IIT Bombay";draw();if(was)scrollTo(0,keepY)}}
 addEventListener("hashchange",route);addEventListener("resize",()=>{if(NOW&&$("trend"))trend(P===""?NOW.runs:NOW.runs.filter(r=>r[1].includes(+P)))});
-const flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x],change=()=>{lim=60;draw()},typed=(id,v)=>["lev","off"].includes(id)?+v:v;
+const flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x],change=()=>{count("used-filter","Used a course stats filter");lim=60;draw()},typed=(id,v)=>["lev","off"].includes(id)?+v:v;
 document.addEventListener("click",e=>{const a=e.target.closest("a.r");if(a)keepY=scrollY;const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.slot){F.slot=flip(F.slot,d.slot);change();document.querySelector(`[data-slot="${d.slot}"]`)?.focus({preventScroll:true})}else if(d.f){F[d.f]=flip(F[d.f],typed(d.f,d.v));change();document.querySelector(`[data-f="${d.f}"][data-v="${d.v}"]`)?.focus({preventScroll:true})}
  else if(d.off){F[d.off]=Array.isArray(F[d.off])?F[d.off].filter(x=>String(x)!==d.v):DEF[d.off];change()}else if(d.clear||b.id==="clear"){F=structuredClone(DEF);change()}
@@ -116,5 +117,5 @@ const home=Object.entries(DEPTS).map(([k,v])=>[k,v[0]]),known=new Set(Object.ent
 opts("dept","Any department",[...home,...extra.map(d=>[d,`${d} courses`])]);opts("me","Show all",home);opts("from","Any",[510,570,630,840].map(t=>[t,hhmm(t)]));opts("to","Any",[750,930,1020].map(t=>[t,hhmm(t)]));
 opts("min","Any",[6,7,7.5,8,8.5,9].map(x=>[x,x]));opts("top","Any",[.25,.5,.75].map(x=>[x,pc(x)+"+"]));opts("size","Any",[20,50,100,200].map(x=>[x,x+"+"]));opts("fail","Any",[0,.02,.05,.1].map(x=>[x,pc(x)]));opts("cr","Any",[["s","3 or fewer"],[4,4],[6,6],["8","8+"]]);opts("seats","Any",[30,60,100,200].map(x=>[x,x+"+"]));
 for(const id of SEL)$(id).onchange=()=>{F[id]=$(id).value;change()};$("proj").onchange=()=>{F.proj=$("proj").checked;change()};$("q").oninput=()=>{F.q=$("q").value;change()};$("sort").onchange=change;
-route();
+$("counts").hidden=!COUNTER;count("/stats","Course stats");route();
 </script></body></html>
