@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course planner, Spring 2026-27</title>
+<style>
+:root{color-scheme:light dark;--page:#dfe7f3;--card:#fff;--soft:#edf2f9;--line:#c6d2e4;--ink:#15233f;--mut:#51617f;--acc:#2445c4;--on:#fff;--bad:#b0261c;--disp:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;
+--k0:#2849cc;--k1:#b5460e;--k2:#08705f;--k3:#a3246a;--k4:#76580a;--k5:#5a3caf;--k6:#26647f}
+@media(prefers-color-scheme:dark){:root{--page:#101a2e;--card:#18253f;--soft:#21304e;--line:#364868;--ink:#e8eefa;--mut:#a3b2ce;--acc:#9db3ff;--on:#101a2e;--bad:#ff9d90;--k0:#4664e0;--k1:#bd5219;--k2:#137d6b;--k3:#b5357c;--k4:#866714;--k5:#7355c9;--k6:#33748f}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+header{padding:28px 28px 6px;max-width:1440px;margin:auto}h1{font:600 38px/1.05 var(--disp);font-stretch:85%;margin:0 0 6px;letter-spacing:-.01em}h2{font:600 22px/1.2 var(--disp);margin:0}h3{font:600 19px/1.25 var(--disp);margin:0}
+p{margin:4px 0}.mut{color:var(--mut)}.small{font-size:13.5px}.num{font-variant-numeric:tabular-nums}.warn{color:var(--bad)}
+main{display:grid;grid-template-columns:276px minmax(0,1fr);gap:32px;padding:16px 28px 56px;max-width:1440px;margin:auto;align-items:start}
+aside>*{margin:0 0 24px}fieldset{border:0;padding:0;min-width:0}legend,.lab{font:600 16px/1.3 var(--disp);margin-bottom:8px;padding:0;display:block}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:4px 10px;cursor:pointer}button:hover{border-color:var(--acc)}button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}#busy{display:grid;grid-template-columns:repeat(7,1fr)}#busy button{padding:5px 0;font-family:var(--disp)}
+#limit{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}#limit button{font:600 22px/1.2 var(--disp);padding:7px}
+.slider{display:grid;grid-template-columns:92px 1fr 26px;gap:8px;align-items:center;font-size:14px;margin:4px 0}input[type=range]{width:100%;accent-color:var(--acc)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:14px}input[type=number]{width:60px}
+input[type=number],input[type=search],textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:4px 8px}textarea{width:100%;resize:vertical}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:7px 0}.check input{accent-color:var(--acc);margin-top:4px}
+#lists .chips{margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(10,minmax(74px,1fr));gap:8px;overflow-x:auto;padding:4px;margin:8px -4px 14px}
+.tabs button{padding:6px;text-align:left;font:600 14px var(--disp);display:block}.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);outline:3px solid var(--acc);outline-offset:-1px}
+.mini{position:relative;height:46px;margin-top:4px;background:var(--soft);display:block}.mini i{position:absolute;width:18%}
+#slots{margin-top:32px}.hero{background:var(--card);border-radius:10px;padding:22px 22px 24px}.sum{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;margin-bottom:12px}.sum b{font:600 22px var(--disp)}
+.week{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:0 6px}.dn{font:600 16px var(--disp);padding-bottom:6px}.col{position:relative;height:520px;background:repeating-linear-gradient(var(--line) 0 1px,var(--soft) 1px 10%)}.hours{position:relative}.hours span{position:absolute;right:4px;transform:translateY(-50%);font:13px var(--disp);color:var(--mut)}
+.ev{position:absolute;left:0;right:0;border-radius:4px;padding:5px 9px;overflow:hidden;color:#fff;line-height:1.2;font-size:12.5px}.ev b{display:block;font:600 19px/1.1 var(--disp)}.ev.busy{background:repeating-linear-gradient(45deg,var(--soft) 0 6px,var(--line) 6px 8px);color:var(--mut)}.ev.busy span{background:var(--soft);padding:0 5px;border-radius:3px}
+.ev small{display:block;font-size:12.5px}.ev.short small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:flex;height:34px;margin:18px 0 6px;gap:2px}.bar span{color:#fff;font:600 14px/34px var(--disp);padding-left:8px;overflow:hidden;white-space:nowrap;min-width:0}.bar .core{background:var(--ink);color:var(--card)}.bar .free{background:var(--soft);color:var(--mut)}
+.good{color:var(--k2)}.amber{color:var(--k4)}@media(prefers-color-scheme:dark){.good{color:#6fd3bf}.amber{color:#e3c26a}}.pre{font-size:13px;padding:1px 7px;margin:1px 0}.pre[aria-pressed=true]::before{content:"✓ "}.checks{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.chk{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:8px 0}.chk p{margin:2px 0}#quick{margin-top:6px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin:12px 0 44px}.slot{display:grid;grid-template-columns:46px minmax(0,1fr);background:var(--card);border-radius:5px;overflow:hidden}.slot>b{font:600 22px/1 var(--disp);display:grid;place-items:center;background:var(--k,var(--soft));color:var(--kt,var(--mut))}.slot>div{padding:8px 12px 10px;min-width:0}.slot select{width:100%;margin-top:3px;text-overflow:ellipsis}.bk{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 8px;align-items:center;margin-top:8px;font-size:13px}.bk select{margin:0;padding:3px 6px}.lost{margin-top:8px;font-size:13px;padding:2px 9px}.slot.mine select[data-slot]{border:2px solid var(--acc);font-weight:600}.bar .later{opacity:.62}.drop{color:var(--bad);font-weight:600;font-size:13.5px}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:16px;margin:16px 0 44px}.c{background:var(--card);border-top:7px solid var(--k);padding:14px 18px 16px;border-radius:3px 3px 10px 10px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.tag{font-weight:600;font-size:13.5px;margin-right:12px}.acts{display:flex;gap:5px;flex-shrink:0}.acts button{font-size:13px;padding:2px 9px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}.tools input{flex:1;min-width:200px}.scroll{overflow:auto;max-height:640px;background:var(--card);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:var(--ink);color:var(--card);z-index:1}th button{border:0;padding:0;font:600 14px var(--disp);background:none;white-space:nowrap}td input[type=number]{width:54px}tr.off td{color:var(--mut)}
+details summary{cursor:pointer;color:var(--acc)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:12px}header{padding:20px 12px 4px}h1{font-size:30px}.results{order:-1}.hero{padding:14px 10px}.week{grid-template-columns:24px repeat(5,minmax(0,1fr));gap:0 3px}.ev{padding:4px 3px}.ev b{font-size:13px;font-stretch:75%}.ev small{display:none}.cs{grid-template-columns:minmax(0,1fr)}}
+:root{--k7:#4d5a70}
+.kind{display:inline-block;font:600 12.5px/1.5 var(--disp);border-radius:3px;padding:0 7px;border:1.5px solid;white-space:nowrap;margin-right:6px}.kA{color:var(--k3)}.kS{color:var(--k0)}.kH{color:var(--k2)}.kN{color:var(--mut)}
+@media(prefers-color-scheme:dark){.kA{color:#f2a0cf}.kS{color:#a9bcff}.kH{color:#6fd3bf}}
+aside select,aside input[list]{width:100%}input[list]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:4px 8px}.board{align-items:start}aside .row select{width:auto}.topics button{font-size:13px;padding:2px 8px}.have{border-left:4px solid var(--ink);padding:2px 0 2px 10px;margin:8px 0;font-size:14px}.have .row{margin:0;align-items:flex-start}.have select{margin-top:4px;font-size:13px}
+#start{display:none;font:600 18px var(--disp);padding:11px 20px;background:var(--acc);color:var(--on);border-color:var(--acc)}#start:disabled{opacity:.45;cursor:not-allowed}
+main.new{grid-template-columns:minmax(0,1fr);max-width:1000px}main.new .results,main.new .after{display:none}main.new aside{background:var(--card);border-radius:10px;padding:26px 28px;columns:2 340px;column-gap:44px}main.new aside>*{break-inside:avoid}main.new #start{display:block;width:100%;margin:0}
+#msg{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--card);border-radius:5px;padding:8px 14px;margin:8px auto 0;max-width:1384px;display:flex;justify-content:space-between;gap:12px;align-items:center}#msg[hidden]{display:none}#msg button{color:var(--ink)}
+.bks{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px}.bks li{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line)}.bks li>span:last-child{display:flex;gap:3px;flex-shrink:0}.bks button{padding:0 7px;font-size:13px}.slot .add{font-size:13px;padding:3px 6px;margin-top:6px}.sug{font-size:13px;margin-top:6px}.sug button{font-size:13px;padding:1px 8px;margin:2px 3px 0 0;text-align:left}
+.cardsfoot{font-size:13.5px;margin-top:28px}td .acts{flex-direction:column}button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:860px){main.new aside{padding:18px 14px}.board{grid-template-columns:minmax(0,1fr)}.board .slot{min-width:0}}
+</style></head><body>
+<header><h1>Your spring timetable, 2026-27</h1><p class="mut">Clash-free timetables for the slots and credits you have left. Everything you enter stays in this browser.</p></header>
+<div id="msg" role="status" hidden></div>
+<main id="main"><aside>
+<fieldset><legend>About you</legend>
+<label class="small" for="dept">Department</label><select id="dept"></select>
+<label class="small" for="programme" style="display:block;margin-top:8px">Programme</label><select id="programme"></select>
+<p class="small mut">Advanced courses are shown only for your own department. Interdisciplinary STEM and HASMED courses are shown for all.</p></fieldset>
+<fieldset><legend>Courses you're already taking</legend><p class="small mut">Compulsory courses go here. They block their slots and use up credits.</p>
+<input list="codes" id="addhave" placeholder="Type a code, such as MA 106" aria-label="Add a course you're already taking"><datalist id="codes"></datalist><p class="small warn" id="haveerr" role="alert"></p><div id="have"></div></fieldset>
+<fieldset><legend>What you're interested in</legend><div class="chips topics" id="topics"></div>
+<label class="small" for="words" style="display:block;margin-top:10px">Your own words, separated by commas</label><input type="search" id="words" style="width:100%" placeholder="blockchain, optics"></fieldset>
+<fieldset><legend>Credits</legend>
+<label class="row">Register for up to<input type="number" id="total" min="3" max="80"></label>
+<label class="row">Other credits, such as a minor or project<input type="number" id="other" min="0" max="60"></label>
+<label class="row">Drop down to later (0 if not)<input type="number" id="keep" min="0" max="80"></label><p class="small" id="room"></p></fieldset>
+<fieldset class="after"><legend>Courses to add</legend>
+<label class="row">Total<input type="number" id="count" min="1" max="8"></label>
+<label class="row"><span class="kind kH">HASMED</span><input type="number" id="hasmed" min="0" max="4"></label>
+<label class="row"><span><span class="kind kA">Advanced</span>at least</span><input type="number" id="needA" min="0" max="8"></label>
+<label class="row"><span><span class="kind kS">Interdisciplinary STEM</span>at least</span><input type="number" id="needS" min="0" max="8"></label></fieldset>
+<fieldset class="after"><legend>What matters more</legend>
+<label class="slider">My interests<input type="range" min="0" max="100" step="5" id="wi"><span class="num" id="wiv"></span></label>
+<label class="slider">Easy grading<input type="range" min="0" max="100" step="5" id="wg"><span class="num" id="wgv"></span></label></fieldset>
+<fieldset class="after"><legend>Slots to keep free</legend><div class="chips" id="busy"></div></fieldset>
+<fieldset class="after"><legend>Don't suggest courses below</legend>
+<label class="row">In my department<select id="minOwn"></select></label><label class="row">Everywhere else<select id="minLevel"></select></label></fieldset>
+<fieldset class="after"><legend>Prerequisites</legend><label class="small" for="prereq">If I haven't done one</label><select id="prereq"><option value="warn">Warn me, but still suggest it</option><option value="missing">Leave the course out</option><option value="strict">Also leave out consent-only courses</option></select></fieldset>
+<div class="after"><label class="lab" for="done">Courses you've done</label><textarea id="done" rows="3" placeholder="CS 101, MA 105, or paste your ASC record"></textarea><p class="small" id="quickp">Or click the ones you've done. Other courses ask for these.</p><div class="chips" id="quick"></div></div>
+<div id="lists" class="after"></div><button id="reset" class="after">Start over</button><button id="start">Show my timetables</button></aside>
+<div class="results"><section aria-live="polite"><h2>Best timetables</h2><div class="tabs" id="tabs"></div><div id="plan"></div></section>
+<section id="slots"><h2>Choose by slot</h2><p class="mut small">Pick a course in any slot and the planner fills the rest around it. Add as many backups as you like, in the order you'd want them. If you don't get a course, press "Didn't get it": the first backup that works takes its place and your other courses stay put.</p><div class="board" id="board"></div></section>
+<section><h2>The courses in this timetable</h2><div class="cs" id="cards"></div></section>
+<section><h2>All courses</h2><div class="tools"><input type="search" id="find" aria-label="Search courses" placeholder="Search code, name or professor"><select id="kindf" aria-label="Tag"><option value="">Any tag</option><option value="A">Advanced</option><option value="S">Interdisciplinary STEM</option><option value="H">HASMED</option></select><select id="slotf" aria-label="Slot"></select><select id="show" aria-label="Which courses to show"><option value="fit">Suggested courses</option><option value="ok">Everything I can take</option><option value="all">All, with the reason if blocked</option></select></div><p class="mut small" id="n"></p><div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></section>
+<p class="mut cardsfoot">Unofficial. Courses and past grades come from nirraaav.github.io/asc, prerequisites from ASC's prerequisite file, saved on /*DATE*/. Check everything on ASC before you register.</p></div></main>
+<script>/*ENGINE*/</script>
+<script id="names" type="application/json">/*NAMES*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),E=Engine,KEY="semester-planner-2026-27-spring";
+const COURSES=JSON.parse($("data").textContent),BY=new Map(COURSES.map(c=>[c.code,c])),NAMES=JSON.parse($("names").textContent);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const show=c=>c.replace(/^([A-Z]+)/,"$1 "),f1=x=>x.toFixed(1),f2=x=>x.toFixed(2);
+// Department key -> name, plus every course prefix that counts as that department's own.
+const DEPTS={AE:["Aerospace Engineering"],BB:["Biosciences and Bioengineering"],CL:["Chemical Engineering"],CH:["Chemistry"],CE:["Civil Engineering"],CM:["Climate Studies"],CS:["Computer Science and Engineering"],DE:["Design (IDC)"],DH:["Digital Health"],GS:["Earth Sciences","GS","GP"],EC:["Economics"],ET:["Educational Technology"],EE:["Electrical Engineering"],EN:["Energy Science and Engineering"],ES:["Environmental Science and Engineering"],HS:["Humanities and Social Sciences"],IE:["Industrial Engineering and Operations Research"],DS:["Machine Intelligence and Data Science"],SOM:["Management"],MA:["Mathematics","MA","SI"],ME:["Mechanical Engineering"],MM:["Metallurgical Engineering and Materials Science"],PH:["Physics"],PS:["Policy Studies"],GNR:["Resources Engineering (CSRE)"],SC:["Systems and Control Engineering"],TD:["Technology and Development (CTARA)"]};
+const PROG={bt:"B.Tech.",dd:"Dual Degree (B.Tech. + M.Tech.)",bs:"B.S.",bd:"B.Des.",im:"Integrated M.Sc.",mt:"M.Tech.",ms:"M.Sc.",mr:"M.S. by Research",md:"M.Des.",ma:"M.A.",mb:"MBA",mp:"Master of Public Policy",ph:"Ph.D."};
+const own=()=>new Set(DEPTS[S.dept]?.slice(1).length?DEPTS[S.dept].slice(1):[S.dept]);
+const DEF={v:1,ready:false,dept:"",programme:"bt",have:{},topics:[],words:"",total:36,other:0,keep:0,count:6,hasmed:1,needA:0,needS:0,wi:60,wg:40,busy:[],minOwn:400,minLevel:300,prereq:"warn",done:"",pick:{},back:{},exclude:[],fit:{}};
+let S=structuredClone(DEF),cur=0,result={plans:[]},sort=["u",-1],UNDO=null;
+try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");if(o.v===DEF.v)Object.assign(S,o)}catch{}
+if(!DEPTS[S.dept]){S.dept="";S.ready=false}for(const k of["have","pick"])for(const c in S[k])if(!BY.has(c))delete S[k][c]; // a course may vanish when the data is refreshed
+const optKey=o=>o.sec+"|"+o.slot,haveOpt=c=>{const o=BY.get(c).opts;return o.find(x=>optKey(x)===S.have[c])||o[0]};
+const haveCr=()=>Object.keys(S.have).reduce((s,c)=>s+BY.get(c).credits,0),room=()=>Math.max(0,S.total-haveCr()-S.other);
+const codes=s=>(s.toUpperCase().match(/\b[A-Z]{2,4}\s?\d{3,4}\b/g)||[]).map(x=>x.replace(/\s/g,""));
+function cfg(){return{own:own(),programme:S.programme,taken:new Set(Object.keys(S.have)),fixed:Object.keys(S.have).map(haveOpt).filter(o=>o&&o.meet.length),busy:S.busy,w:{i:interested()?S.wi:0,g:S.wg},count:S.count,hasmed:S.hasmed,needA:S.needA,needS:S.needS,maxCredits:room(),minOwn:S.minOwn,minLevel:S.minLevel,prereq:S.prereq,k:10,
+ done:new Set(codes(S.done)),pin:new Set(Object.keys(S.pick)),only:S.pick,exclude:new Set(S.exclude)}}
+const words2=()=>S.words.split(",").map(x=>x.trim()).filter(x=>x.length>1),interested=()=>S.topics.length||words2().length||Object.keys(S.fit).length;
+function applyInterest(){const w=words2();for(const c of COURSES){const r=E.interest(c,S.topics,w);c.i=S.fit[c.code]??r.score;c.hits=r.hits}}
+const KN={A:["kA","Advanced"],S:["kS","Interdisciplinary STEM"],H:["kH","HASMED"],"?":["kN","No tag on ASC"]},SHORT={A:"Advanced",S:"STEM",H:"HASMED","?":"no tag"};
+const kind=c=>`<span class="kind ${KN[c.kind][0]}">${KN[c.kind][1]}</span>`;
+function grade(c){
+ if(c.basis==="prof")return`Average ${f2(c.own.mean)} with this prof (${c.own.n} students), ${Math.round(c.own.top)}% got AB or better`;
+ if(c.basis==="course")return`Average ${f2(c.all.mean)} under other profs (${c.all.n} students). This prof hasn't taught it in the data`;
+ if(c.basis==="other")return`<span class="warn">Grading unknown.</span> No past grades for this course. The prof's other courses average ${f2(c.other.mean)}`;
+ return'<span class="warn">Grading unknown.</span> No past grades for this course or prof'}
+const avg=c=>c.basis==="prof"?"avg "+f2(c.own.mean):c.basis==="course"?"avg "+f2(c.all.mean)+" other profs":"grades unknown";
+const hhmm=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`,DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const chip=(x,done)=>`<button class="pre" data-done="${x}" aria-pressed="${done.has(x)}" title="${esc(NAMES[x]||"")}" aria-label="I have done ${show(x)} ${esc(NAMES[x]||"")}">${show(x)}</button>`;
+const need=(n,done,top=true)=>!n?"":typeof n==="string"?chip(n,done):`${top?"":"("}${n.slice(1).map(x=>need(x,done,false)).join(` ${n[0]} `)}${top?"":")"}`;
+const words=(n,top=true)=>!n?"":typeof n==="string"?show(n):`${top?"":"("}${n.slice(1).map(x=>words(x,false)).join(` ${n[0]} `)}${top?"":")"}`;
+const BAD=["ask","missing","same"];
+// One short phrase, for lists and dropdowns.
+function preShort(c,C){const{level,rule}=E.prereq(c,C);const n=rule?.need,k=E.codesIn(n).length,w=k>2?`one of ${k} prerequisites`:n?words(n):"a prerequisite";
+ return{none:"",ok:"",consent:"needs consent",unclear:"check if your department can take it",ask:n&&n[0]==="and"&&k>2?"needs prerequisites":`needs ${w}`,missing:`needs ${w}`,same:"equivalent done"}[level]}
+// The full rule, with prerequisites you can click to mark as done.
+function pre(c,C){const{level,rule}=E.prereq(c,C),d=C.done;if(level==="none")return'<p class="small mut">No prerequisite listed.</p>';
+ const n=rule.need&&rule.type!=="equivalent"?need(rule.need,d):"",cons=rule.consent==="always"?" You also need the prof's consent.":"";
+ const msg={ok:n?`<b class="good">Prerequisite done:</b> ${n}`:rule.type==="equivalent"&&rule.need?`Counts as equivalent to ${need(rule.need,d)}, so you usually can't take both.`:"No prerequisite listed.",
+  consent:n?`<b class="good">Prerequisite done:</b> ${n}.${cons}`:`<b class="amber">Needs the prof's consent.</b>${rule.type==="equivalent"&&rule.need?` Equivalent to ${need(rule.need,d)}.`:""}`,
+  unclear:`<b class="amber">Check with the prof.</b> The file's rule covers other departments or programmes, not yours${n?`. They need ${n}`:""}.`,
+  ask:`<b class="warn">Prerequisite:</b> ${n}. ${cons||"Without it, you need the prof's consent."}`,
+  missing:`<b class="warn">Prerequisite:</b> ${n}. The file doesn't offer consent as a way around it.`,
+  same:`<b class="warn">You've done or are taking an equivalent course:</b> ${need(rule.need,d)}`}[level];
+ return`<p class="small">${msg}</p>${rule.note?`<p class="small mut">Note: ${esc(rule.note)}</p>`:""}`}
+// Everything in this timetable that could stop you registering, with a drop button beside it.
+function checks(p,C){const L=p.items.map(x=>({c:x.c,l:E.prereq(x.c,C).level})).filter(x=>!["none","ok"].includes(x.l)).sort((a,b)=>BAD.includes(b.l)-BAD.includes(a.l));
+ return L.length?`<div class="checks"><h3>Check before you register</h3>${L.map(({c})=>`<div class="chk"><div><b>${show(c.code)}</b>${pre(c,C)}</div><button data-ex="${c.code}" aria-label="Drop ${show(c.code)}">Drop</button></div>`).join("")}</div>`:'<p class="good"><b>No prerequisite problems listed for this timetable.</b></p>'}
+const HALF={FirstHalf:"first half only",SecondHalf:"second half only"};
+const backIn=c=>Object.keys(S.back).find(s=>S.back[s].includes(c));
+// The slot whose backup list a course joins: one that already has a main course if possible.
+function backSlot(c,C){const ss=[...new Set(E.freeOpts(c,{...C,only:{}}).flatMap(o=>o.slots))].filter(s=>E.SLOTS[s]),p=result.plans[cur];return ss.find(s=>p?.items.some(x=>x.opt.slots[0]===s))||ss[0]}
+function acts(c,b,C){const p=c.code in S.pick,x=S.exclude.includes(c.code),k=backIn(c.code);
+ return`<span class="acts"><button data-pin="${c.code}" aria-pressed="${p}" aria-label="Keep ${c.code} in every timetable" ${b&&!p&&!x?"disabled":""}>Keep</button>${C?`<button data-bk="${c.code}" aria-pressed="${!!k}" aria-label="Add ${c.code} as a backup" ${!k&&(b||result.plans[cur]?.items.some(x=>x.c===c)||!backSlot(c,C))?"disabled":""}>Backup</button>`:""}<button data-ex="${c.code}" aria-pressed="${x}" aria-label="Never suggest ${c.code}">Drop</button></span>`}
+function more(c){return`<details class="small"><summary>Details</summary><p>${esc(c.desc)||"No description on ASC."}</p>${c.hist.length?`<p><b>Past runs</b></p>${c.hist.map(h=>`<p class="num">${esc(h[0])}: ${f2(h[2])} (${h[3]} students) ${esc(h[1])}${h[4]?" (same prof)":""}</p>`).join("")}`:""}</details>`}
+const match=c=>c.hits.length?`<p class="small">Matches ${esc(c.hits.join(", "))}.</p>`:"";
+let HUE=new Map();
+// One colour per course, kept the same across plans unless two courses in a plan would share it.
+function hues(items){const used=new Set(),out=new Map();for(const x of items){let h=HUE.get(x.c.code);if(h===undefined||used.has(h)){h=[0,1,2,3,4,5,6,7].find(i=>!used.has(i));if(!HUE.has(x.c.code))HUE.set(x.c.code,h)}used.add(h);out.set(x.c.code,`var(--k${h})`)}return out}
+const A=480,B=1080,Y=t=>(t-A)/(B-A)*100;
+function mini(p){const h=hues(p.items);return`<span class="mini">${p.items.flatMap(x=>x.opt.meet.map(m=>`<i style="left:${m[0]*20+1}%;top:${Y(m[1])}%;height:${Y(m[2])-Y(m[1])}%;background:${h.get(x.c.code)}"></i>`)).join("")}</span>`}
+function week(items,hue){let h="<div></div>"+DN.slice(0,5).map(d=>`<div class="dn">${d}</div>`).join("")+'<div class="hours">';for(let t=A;t<=B;t+=60)h+=`<span style="top:${Y(t)}%">${(t/60+11)%12+1}</span>`;h+="</div>";
+ for(let d=0;d<5;d++){h+='<div class="col">';const ev=(m,l,k,bg)=>{if(m[0]===d)h+=`<div class="ev ${k}${m[2]-m[1]<60?" short":""}" style="top:${Y(m[1])}%;height:${Y(m[2])-Y(m[1])}%;${bg?"background:"+bg:""}">${l}</div>`};
+ for(const s of S.busy)E.SLOTS[s].forEach(m=>ev(m,`<span>Slot ${s} free</span>`,"busy"));for(const c in S.have)haveOpt(c)?.meet.forEach(m=>ev(m,`<b>${show(c)}</b><small>${esc(BY.get(c).name)}</small>`,"","var(--ink);color:var(--card)"));
+ for(const x of items)x.opt.meet.forEach(m=>ev(m,`<b>${show(x.c.code)}</b><small>${esc(x.c.name)}</small>`,"",hue.get(x.c.code)));h+="</div>"}
+ return`<div class="week">${h}</div>`}
+function bar(p,hue,keep){const w=n=>`flex:${n} 1 0`,hc=haveCr(),used=hc+S.other+p.credits;return`<div class="bar" role="img" aria-label="${used} of ${S.total} credits used">${hc?`<span class="core" style="${w(hc)}">Taking ${hc}</span>`:""}${S.other?`<span class="core" style="${w(S.other)}">Other ${S.other}</span>`:""}${p.items.map(x=>`<span class="${keep.has(x.c.code)?"":"later"}" style="${w(x.c.credits)};background:${hue.get(x.c.code)}">${show(x.c.code)}</span>`).join("")}${used<S.total?`<span class="free" style="${w(S.total-used)}">${S.total-used} left</span>`:""}</div><p class="small mut">${used} of ${S.total} credits.</p>`}
+function dropLine(p,keep){if(!S.keep)return"";const out=p.items.filter(x=>!keep.has(x.c.code)),left=haveCr()+S.other+p.credits-out.reduce((s,x)=>s+x.c.credits,0);if(!keep.size)return`<p class="warn">No part of this timetable${S.hasmed?" with a HASMED course":""} fits within ${S.keep} credits.</p>`;return out.length?`<p><b>To get down to ${S.keep}, drop ${out.map(x=>show(x.c.code)).join(" and ")} first.</b> That leaves ${left} credits.</p>`:`<p>Nothing to drop: this is ${left} credits.</p>`}
+function drawPlan(){const P=result.plans;$("tabs").innerHTML=P.map((p,i)=>`<button data-tab="${i}" aria-pressed="${i===cur}" aria-label="Timetable ${i+1}, score ${f1(p.score)}">${f1(p.score)}${mini(p)}</button>`).join("");
+ if(!P.length){$("plan").innerHTML=`<div class="hero"><p class="warn">${esc(result.error)}</p></div>`;$("cards").innerHTML="";return}
+ const p=P[cur],C=result.cfg,hue=hues(p.items),keep=S.keep?E.keepers(p,Math.max(0,S.keep-haveCr()-S.other),C):new Set(p.items.map(x=>x.c.code)),est=p.items.reduce((s,x)=>s+x.c.est*x.c.credits,0)/p.credits,unk=p.items.filter(x=>["other","none"].includes(x.c.basis)).length;
+ $("plan").innerHTML=`<div class="hero"><div class="sum"><b>${p.credits} new credits</b><span>Score ${f1(p.score)} out of 10</span><span>Likely class average about ${f1(est)}</span>${unk?`<span class="warn">${unk} course${unk>1?"s":""} with unknown grading</span>`:""}</div>${result.note?`<p class="warn">${esc(result.note)}</p>`:""}${interested()?"":'<p>These are ranked by grading only. Choose a few interests to get better matches.</p>'}${week(p.items,hue)}${bar(p,hue,keep)}${dropLine(p,keep)}${checks(p,C)}</div>`;
+ $("cards").innerHTML=p.items.map(x=>{const c=x.c;return`<article class="c" style="--k:${hue.get(c.code)}"><div class="top"><div><h3>${show(c.code)}<br>${esc(c.name)}</h3><p>${kind(c)}${keep.has(c.code)?"":'<span class="drop">First to drop</span>'}</p></div>${acts(c)}</div>
+ <p class="small mut">Slot ${esc(x.opt.slot)}${x.opt.sec?", section "+esc(x.opt.sec):""}, ${c.credits} credits${HALF[x.opt.half]?", "+HALF[x.opt.half]:""}. ${esc(c.profs.join(", "))}</p>${match(c)}<p class="small">${grade(c)}.</p>
+ ${c.limit&&c.limit<=30?`<p class="small warn">Only ${c.limit} seats.</p>`:""}${pre(c,C)}${c.pre?`<p class="small mut">The course description adds: ${esc(c.pre)}</p>`:""}${more(c)}</article>`}).join("")}
+const COLS=[["code","Course"],["slot","Slot"],["i","Interest"],["est","Grading"],["u","Score"]];
+function drawTable(){const C=cfg(),t=$("find").value.trim().toLowerCase(),v=$("show").value,sf=$("slotf").value,kf=$("kindf").value,tn=t.replace(/\s/g,"");
+ const base=c=>(!sf||c.opts.some(o=>o.slots.includes(sf)))&&(!kf||c.kind===kf)&&(!t||c.code.toLowerCase().includes(tn)||(c.name+" "+c.profs.join(" ")).toLowerCase().includes(t));
+ const all=COURSES.filter(base).map(c=>({c,b:E.blocked(c,C),k:E.skipped(c,C),u:E.utility(c,C.w)})),R=all.filter(r=>v==="all"||(!r.b&&(v==="ok"||!r.k))),hidden=t?all.length-R.length:0;
+ const val=r=>sort[0]==="u"?r.u:sort[0]==="slot"?(parseInt(r.c.opts[0].slot)||99):r.c[sort[0]];R.sort((a,b)=>{const x=val(a),y=val(b);return(x<y?-1:x>y?1:0)*sort[1]});
+ $("n").textContent=`${R.length} course${R.length===1?"":"s"}${R.length>200?", showing the first 200":""}.${hidden?` ${hidden} more match your search but are filtered out. Choose "All" to see why.`:""} Interest scores come from matching words in the course name and description. Change any that look wrong.`;
+ $("th").innerHTML=`<tr>${COLS.map(([k,l])=>`<th aria-sort="${sort[0]===k?(sort[1]>0?"ascending":"descending"):"none"}"><button data-sort="${k}">${l}${sort[0]===k?(sort[1]>0?" ↑":" ↓"):""}</button></th>`).join("")}<th></th></tr>`;
+ $("tb").innerHTML=R.slice(0,200).map(({c,b,k,u})=>`<tr class="${b?"off":""}"><td><b>${show(c.code)}</b> ${esc(c.name)}<div class="small mut">${kind(c)}${esc(c.profs.join(", "))}, ${c.credits} credits</div>${b||k?`<div class="small warn">${b||k}</div>`:""}${match(c)}${pre(c,C)}${more(c)}</td><td>${esc([...new Set(c.opts.map(o=>o.slot))].join(", "))||"-"}</td><td><input type="number" min="0" max="10" data-fit="${c.code}" value="${c.i}" aria-label="Interest in ${c.code}"></td><td class="num small">${c.basis==="prof"?f2(c.own.mean)+` (${c.own.n})<br>same prof`:c.basis==="course"?f2(c.all.mean)+` (${c.all.n})<br>other profs`:"Unknown"}</td><td class="num">${f1(u)}</td><td>${acts(c,b,C)}</td></tr>`).join("")}
+const rank=s=>+s||(s==="X"?50:99),SL=Object.keys(E.SLOTS).sort((a,b)=>rank(a)-rank(b)||(a<b?-1:1));
+const slotTime=s=>E.SLOTS[s].map(m=>DN[m[0]]).join(", ")+" "+hhmm(E.SLOTS[s][0][1])+"-"+hhmm(E.SLOTS[s][0][2]);
+const inSlot=(code,s)=>BY.get(code)?.opts.some(o=>o.slots.includes(s)&&(!S.pick[code]||o.slots.includes(S.pick[code])));
+const mine=s=>Object.keys(S.pick).filter(c=>inSlot(c,s));
+const tail=(c,C)=>(w=>w?", "+w:"")(preShort(c,C));
+function backs(s,here,C,p){const saved=S.back[s]||[],main=here&&(here.opt.slots[0]===s||saved.length);if(!main&&!saved.length)return"";
+ const L=main?E.slotBackups(COURSES,C,p,s):[],row=c=>L.find(r=>r.c.code===c),sug=main&&saved.length<2?E.suggest(L,C,saved,2-saved.length):[],rest=L.filter(r=>!saved.includes(r.c.code));
+ const why=c=>{if(p?.items.some(x=>x.c.code===c))return"already in this timetable";if(!main)return"";const r=row(c);return r?r.no:E.blocked(BY.get(c),{...C,pin:new Set(),only:{}})||"doesn't fit here"};
+ return`${saved.length?`<ol class="bks">${saved.map((c,i)=>{const w=why(c);return`<li><span><b>${i+1}. ${show(c)}</b> ${esc(BY.get(c)?.name||"not running")}${w?`<span class="warn"> (skipped: ${esc(w)})</span>`:BY.has(c)?`<span class="mut"> (${SHORT[BY.get(c).kind]}, ${avg(BY.get(c))}${tail(BY.get(c),C)})</span>`:""}</span><span>${i?`<button data-up="${s}" data-c="${c}" aria-label="Move ${show(c)} up">↑</button>`:""}<button data-unback="${s}" data-c="${c}" aria-label="Remove backup ${show(c)}">×</button></span></li>`}).join("")}</ol>`:""}
+ ${sug.length?`<div class="sug"><span class="mut">Suggested backups</span><br>${sug.map(r=>`<button data-addb="${s}" data-c="${r.c.code}">+ ${show(r.c.code)} ${esc(r.c.name)}</button>`).join("")}</div>`:""}
+ ${rest.length?`<select class="add" data-backadd="${s}" aria-label="Add a backup for slot ${s}"><option value="">Add a backup...</option>${rest.map(r=>`<option value="${r.c.code}" ${r.no?"disabled":""}>${show(r.c.code)} ${esc(r.c.name)} (${SHORT[r.c.kind]}, ${r.no||`score ${f1(r.u)}${tail(r.c,C)}`})</option>`).join("")}</select>`:""}
+ ${main?`<button class="lost" data-lost="${s}" aria-label="Didn't get ${show(here.c.code)}">Didn't get it</button>`:""}`}
+function drawBoard(){const C=cfg(),p=result.plans[cur],hue=p?hues(p.items):new Map();
+ $("board").innerHTML=SL.map(s=>{const head=(k,cls,body)=>`<div class="slot ${cls}" ${k?`style="--k:${k};--kt:#fff"`:""}><b>${s}</b><div><span class="small mut">${slotTime(s)}</span>${body}</div></div>`;
+  const taking=Object.keys(S.have).filter(c=>haveOpt(c)?.slots.includes(s));
+  if(taking.length)return head("var(--ink);--kt:var(--card)","",taking.map(c=>`<div><b>${show(c)}</b> ${esc(BY.get(c).name)}, already taking</div>`).join(""));
+  const sel=mine(s),here=p?.items.find(x=>x.opt.slots.includes(s)),D={...C,busy:C.busy.filter(b=>b!==s),only:{},pin:new Set()},others=Object.keys(S.pick).filter(c=>!sel.includes(c)).map(c=>({c,o:E.freeOpts(BY.get(c),C)}));
+  const list=COURSES.filter(c=>c.opts.some(o=>o.slots.includes(s))&&!E.blocked(c,{...D,only:{[c.code]:s}})).map(c=>{const o=E.freeOpts(c,{...D,only:{[c.code]:s}}),x=others.find(y=>y.c!==c.code&&y.o.length&&y.o.every(a=>o.every(b=>E.optsClash(a,b))));return{c,u:E.utility(c,C.w),x:x&&x.c,g:E.skipped(c,D)?"L":c.kind}}).sort((a,b)=>b.u-a.u);
+  if(!list.length&&!sel.length)return"";
+  const opt=r=>`<option value="${r.c.code}" ${sel.includes(r.c.code)?"selected":""} ${r.x?"disabled":""}>${show(r.c.code)} ${esc(r.c.name)} (${r.x?"clashes with "+show(r.x):`${r.g==="L"?SHORT[r.c.kind]+", ":""}score ${f1(r.u)}, ${avg(r.c)}${tail(r.c,C)}`})</option>`;
+  const lost=sel.filter(c=>!list.some(r=>r.c.code===c)).map(c=>`<option value="${c}" selected>${show(c)} ${esc(BY.get(c).name)} (not possible)</option>`).join("");
+  return head(here?hue.get(here.c.code):"",sel.length?"mine":"",`<select data-slot="${s}" aria-label="Course for slot ${s}"><option value="">Planner's choice: ${here?show(here.c.code)+" "+esc(here.c.name):"nothing here"}</option><option value="-" ${S.busy.includes(s)&&!sel.length?"selected":""}>Keep this slot free</option>${lost}${[["A","Advanced, your department"],["S","Interdisciplinary STEM"],["H","HASMED"],["?","No tag on ASC"],["L","Lower-level courses"]].map(([g,l])=>{const r=list.filter(x=>x.g===g);return r.length?`<optgroup label="${l}">${r.map(opt).join("")}</optgroup>`:""}).join("")}</select>${here?`<div style="margin-top:6px">${kind(here.c)}</div>`:""}${backs(s,here,result.cfg||C,p)}`)}).join("")}
+// Courses of the student's department that the courses open to them ask for, most wanted first.
+let QUICK={};function quick(){return QUICK[S.dept]??=(()=>{const n={},o=own();for(const c of COURSES)if(c.taught&&(c.kind!=="A"||o.has(c.dept)))for(const x of new Set(c.rules.filter(r=>r.type==="prereq").flatMap(r=>E.codesIn(r.need))))if(o.has(x.match(/^[A-Z]+/)[0]))n[x]=(n[x]||0)+1;return Object.keys(n).sort((a,b)=>n[b]-n[a]||(a<b?-1:1)).slice(0,24)})()}
+const NUM=["total","other","keep","count","hasmed","needA","needS"],W2=["wi","wg"],SELS=["dept","programme","prereq"];
+function drawSide(){$("main").classList.toggle("new",!S.ready);$("start").disabled=!S.dept;$("start").textContent=S.dept?"Show my timetables":"Choose your department first";
+ for(const k of W2){$(k).value=S[k];$(k+"v").textContent=S[k]}for(const k of[...NUM,"done","words"])if(document.activeElement!==$(k))$(k).value=S[k];for(const k of[...SELS,"minOwn","minLevel"])$(k).value=S[k];
+ $("room").innerHTML=`<b>Room for ${room()} more credits.</b>`;$("topics").innerHTML=Object.keys(E.TOPICS).map(t=>`<button data-topic="${t}" aria-pressed="${S.topics.includes(t)}">${t}</button>`).join("");
+ $("busy").innerHTML=SL.map(s=>`<button data-busy="${s}" aria-pressed="${S.busy.includes(s)}" title="${slotTime(s)}" aria-label="Keep slot ${s} free, ${slotTime(s)}">${s}</button>`).join("");
+ $("have").innerHTML=Object.keys(S.have).map(c=>{const x=BY.get(c),o=haveOpt(c);return`<div class="have"><div class="row"><span><b>${show(c)}</b> ${esc(x.name)}, ${x.credits} credits${o?.meet.length?`, slot ${esc(o.slot)}`:". No class time listed, so only its credits count"}</span><button data-unhave="${c}" aria-label="Remove ${show(c)}">×</button></div>${x.opts.length>1?`<select data-sec="${c}" aria-label="Section of ${show(c)}">${x.opts.map(p=>`<option value="${esc(optKey(p))}" ${p===o?"selected":""}>${p.sec?"Section "+esc(p.sec)+", ":""}slot ${esc(p.slot||"not listed")}</option>`).join("")}</select>`:""}</div>`}).join("");
+ const L=(a,l,d)=>a.length?`<span class="lab">${l}</span><div class="chips">${a.map(c=>`<button data-${d}="${c}" aria-label="Remove ${c}">${show(c)} ×</button>`).join("")}</div>`:"";const d=cfg().done,q=S.dept?quick():[];$("quick").innerHTML=q.map(x=>chip(x,d)).join("");$("quickp").hidden=!q.length;$("lists").innerHTML=L(Object.keys(S.pick),"Your picks","pin")+L(S.exclude,"Dropped","ex")}
+function go(plan=0){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}const y=scrollY;applyInterest();drawSide();if(S.ready){result=E.solveAround(COURSES,cfg());cur=Math.min(plan,Math.max(0,result.plans.length-1));drawPlan();drawBoard();drawTable()}scrollTo(0,y)}
+function say(t,undo){UNDO=undo||null;$("msg").hidden=!t;$("msg").innerHTML=t?`<span>${t}</span><span class="acts">${undo?'<button data-undo="1">Undo</button>':""}<button data-hide="1" aria-label="Hide this message">×</button></span>`:""}
+const flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
+function addBack(s,c){const k=backIn(c);if(k&&k!==s)S.back[k]=S.back[k].filter(x=>x!==c);const a=S.back[s]??=[];if(!a.includes(c))a.push(c);return a.indexOf(c)+1}
+// Most courses are 6 credits, so a new credit budget resets the number of courses.
+const fit=()=>{S.count=Math.min(8,Math.max(1,S.hasmed,Math.floor(room()/6)))};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,old=structuredClone(S);
+ if(d.undo){S=UNDO;say("");go()}else if(d.hide)say("");
+ else if(d.topic){S.topics=flip(S.topics,d.topic);go()}else if(d.busy){S.busy=flip(S.busy,d.busy);go()}
+ else if(d.unhave){delete S.have[d.unhave];fit();go()}
+ else if(d.pin){if(d.pin in S.pick)delete S.pick[d.pin];else S.pick[d.pin]="";S.exclude=S.exclude.filter(x=>x!==d.pin);go()}
+ else if(d.ex){S.exclude=flip(S.exclude,d.ex);delete S.pick[d.ex];if(S.exclude.includes(d.ex))say(`${show(d.ex)} dropped.`,old);go()}
+ else if(d.bk){const k=backIn(d.bk);if(k){S.back[k]=S.back[k].filter(x=>x!==d.bk);say(`${show(d.bk)} is no longer a backup.`,old)}else{const s=backSlot(BY.get(d.bk),cfg());say(`${show(d.bk)} is backup ${addBack(s,d.bk)} for slot ${s}.`,old)}go(cur)}
+ else if(d.addb){addBack(d.addb,d.c);go(cur)}else if(d.unback){S.back[d.unback]=S.back[d.unback].filter(x=>x!==d.c);go(cur)}
+ else if(d.up){const a=S.back[d.up],i=a.indexOf(d.c);[a[i-1],a[i]]=[a[i],a[i-1]];go(cur)}
+ else if(d.lost){// Fix the other courses, drop this one, and put in the first saved backup that works.
+  const p=result.plans[cur],s=d.lost,x=p.items.find(y=>y.opt.slots.includes(s)),L=E.slotBackups(COURSES,result.cfg,p,s),n=(S.back[s]||[]).find(c=>L.some(r=>r.c.code===c&&!r.no));
+  for(const y of p.items)if(y!==x)S.pick[y.c.code]=y.opt.slots[0];delete S.pick[x.c.code];if(!S.exclude.includes(x.c.code))S.exclude.push(x.c.code);
+  if(n){S.pick[n]=s;S.back[s]=S.back[s].filter(c=>c!==n)}say(`${show(x.c.code)} dropped. ${n?`${show(n)} takes its place in slot ${s}.`:"No saved backup works, so the planner filled the gap."}`,old);go()}
+ else if(d.done){const r=new RegExp("\\b"+d.done.replace(/(\d)/,"\\s?$1")+"\\b[,;]?\\s*","ig");S.done=cfg().done.has(d.done)?S.done.replace(r,"").replace(/[,\s]+$/,""):[S.done.trim().replace(/,$/,""),show(d.done)].filter(Boolean).join(", ");go()}
+ else if(d.tab){cur=+d.tab;drawPlan();drawBoard();drawTable()}else if(d.sort){sort=[d.sort,sort[0]===d.sort?-sort[1]:(d.sort==="code"||d.sort==="slot"?1:-1)];drawTable()}
+ else if(b.id==="start"){S.ready=true;fit();go();scrollTo(0,0)}else if(b.id==="reset"){S=structuredClone(DEF);say("Everything cleared.",old);go();scrollTo(0,0)}});
+for(const k of W2){$(k).oninput=()=>{$(k+"v").textContent=$(k).value};$(k).onchange=()=>{S[k]=+$(k).value;go()}}
+for(const k of NUM)$(k).onchange=()=>{const i=$(k);S[k]=Math.min(+i.max,Math.max(+i.min,i.value===""?DEF[k]:Math.round(+i.value)));i.value=S[k];if(k==="total"||k==="other")fit();S.count=Math.max(S.count,S.hasmed+S.needA+S.needS,1);go()};
+for(const k of SELS)$(k).onchange=()=>{S[k]=$(k).value;go()};for(const k of["minOwn","minLevel"])$(k).onchange=()=>{S[k]=+$(k).value;go()};
+for(const k of["done","words"])$(k).onchange=()=>{S[k]=$(k).value;go()};$("find").oninput=drawTable;$("show").onchange=$("slotf").onchange=$("kindf").onchange=drawTable;
+$("addhave").onchange=()=>{const i=$("addhave"),L=codes(i.value),bad=L.filter(c=>!BY.has(c));if(!i.value.trim())return;$("haveerr").textContent=!L.length?"Type a course code, such as MA 106.":bad.length?`${bad.map(show).join(", ")} isn't running this semester.`:"";
+ for(const c of L)if(BY.has(c)&&!(c in S.have)){S.have[c]=BY.get(c).opts[0]?optKey(BY.get(c).opts[0]):"";delete S.pick[c]}i.value="";fit();go()};
+$("have").onchange=e=>{const c=e.target.dataset.sec;if(c){S.have[c]=e.target.value;go()}};
+$("board").onchange=e=>{const k=e.target.dataset,v=e.target.value;if(k.backadd){if(v)addBack(k.backadd,v);go(cur);document.querySelector(`[data-backadd="${k.backadd}"]`)?.focus({preventScroll:true});return}const s=k.slot;if(!s)return;for(const c of mine(s))delete S.pick[c];S.busy=S.busy.filter(x=>x!==s);if(v==="-")S.busy.push(s);else if(v)S.pick[v]=s;go();document.querySelector(`[data-slot="${s}"]`)?.focus({preventScroll:true})};
+$("tb").addEventListener("change",e=>{const c=e.target.dataset.fit;if(!c)return;S.fit[c]=Math.min(10,Math.max(0,+e.target.value||0));go(cur)});
+$("dept").innerHTML='<option value="">Choose your department</option>'+Object.entries(DEPTS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+$("programme").innerHTML=Object.entries(PROG).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("minOwn").innerHTML=$("minLevel").innerHTML=[0,200,300,400,500,600].map(n=>`<option value="${n}">${n||"No limit"}</option>`).join("");
+$("slotf").innerHTML='<option value="">Any slot</option>'+SL.map(s=>`<option value="${s}">Slot ${s}</option>`).join("");
+$("codes").innerHTML=COURSES.map(c=>`<option value="${show(c.code)}">${esc(c.name)}</option>`).join("");
+go();
+</script></body></html>
